@@ -1,0 +1,17 @@
+/*-- scss:defaults --*/
+$body-bg: #0d1322;
+$body-color: #e6ebf5;
+$link-color: #8fb0ff;
+$primary: #4d78f0;
+$navbar-bg: #090e1a;
+$navbar-fg: #eef2fa;
+$navbar-hl: #ffffff;
+$footer-bg: #0d1322;
+$code-color: #e6ebf5;
+$code-bg: #1f2b47;
+
+/*-- scss:rules --*/
+:root { --nv-hover: #1c2743; --nv-line: #27324b; --nv-soft: #161f35; --nv-muted: #a3afc6; --nv-chip: #e6ebf5; --nv-chip-fg: #0d1322; --nv-fade: #0d1322; --nv-glow: 22%; }
+.nv-filter, .nv-filter:focus { background: #161f35; color: #e6ebf5; border-color: #56637f; }
+.nv-filter::placeholder { color: #a3afc6; }
+.nv-first .nv-package { box-shadow: inset 0 0 0 1px #27324b; }

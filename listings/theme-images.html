@@ -1,0 +1,18 @@
+<script>
+// Preview images of news posts that come in two versions, e.g. "chart-light.svg"
+// next to "chart-dark.svg", follow the light/dark switch. Quarto marks the mode
+// with a class on <body>.
+(() => {
+  const pattern = /-(light|dark)(\.[a-z]+)$/i;
+  const update = () => {
+    const mode = document.body.classList.contains("quarto-dark") ? "dark" : "light";
+    for (const img of document.querySelectorAll("img.thumbnail-image")) {
+      const src = img.getAttribute("src") ?? "";
+      const next = src.replace(pattern, `-${mode}$2`);
+      if (next !== src) img.setAttribute("src", next);
+    }
+  };
+  update();
+  new MutationObserver(update).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+})();
+</script>

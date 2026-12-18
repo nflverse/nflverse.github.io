@@ -1,0 +1,13 @@
+---
+title: Packages
+description: Most people only need nflreadr or nflreadpy, which load the finished data.
+page-layout: full
+listing:
+  id: packages
+  contents: data/packages.yml
+  template: listings/packages.ejs
+  sort: false
+---
+
+::: {#packages}
+:::

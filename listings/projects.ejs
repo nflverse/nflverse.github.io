@@ -1,0 +1,16 @@
+```{=html}
+<table class="nv-data nv-projects" data-filter="projects" data-quarto-disable-processing="true">
+<thead><tr><th scope="col">Project</th><th scope="col">By</th></tr></thead>
+<% for (const g of [...new Set(items.map(i => i.group))]) { %>
+<tbody data-group="<%= g %>">
+<tr class="nv-group"><th colspan="2" scope="rowgroup"><span class="nv-hex"></span><%= g %></th></tr>
+<% for (const p of items.filter(i => i.group === g)) { %>
+<tr class="nv-row">
+<th scope="row"><a class="nv-name" href="<%= p.path %>"><%= p.title.replace("&", "&amp;") %></a><br><%= p.description %></th>
+<td><%= p.author || "" %></td>
+</tr>
+<% } %>
+</tbody>
+<% } %>
+</table>
+```

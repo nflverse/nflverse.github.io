@@ -1,0 +1,34 @@
+---
+title: Data
+description: What the nflverse publishes, how to load it, and how often it updates.
+page-layout: full
+listing:
+  id: datasets
+  contents: data/datasets.generated.yml
+  template: listings/datasets.ejs
+  sort: false
+include-after-body:
+  - listings/filter.html
+  - listings/datasets.html
+---
+
+The load functions have the same names in [nflreadr](https://nflreadr.nflverse.com)
+(R), [nflreadpy](https://nflreadpy.nflverse.com) (Python) and
+[NFLData.jl](https://julia.nflverse.com/stable/) (Julia). The
+[data dictionary](https://nflverse.github.io/dictionary/) describes the columns,
+and the [status page](https://status.nflverse.com) shows whether the last update
+worked. The next update is shown in your time zone, the schedules are in New York
+time. An update only brings new data when the source has some.
+
+::: {#datasets}
+:::
+
+## Licensing
+
+The majority of all nflverse data available (ie all data stored in nflverse/nflverse-data releases EXCEPT the FTN data as of October 2026) is broadly licensed as [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/), and the FTN data is licensed as [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Any datasets with specific licenses will be marked in the corresponding nflverse/nflverse-data release page as well the nflreadr/nflreadpy/nfldata.jl package documentation. 
+
+From the nflverse's perspective, CC-BY 4.0 loosely means anyone is permitted to use any of the CC-BY 4.0 datasets for both non-commercial and commercial purposes provided that you attribute the nflverse and (if applicable) the provider nflverse sourced it from. CC-BY-SA (currently primarily used by FTN-provided datasets) means that anything derived from the data (models, applications, etc) must also be provided under the same terms (i.e. open-source and for free). CC-BY-SA-NC explicitly prohibits commercial usage (this license is not used by any of the nflverse datasets as of October 2026).
+
+There has been a recent influx of (LLM-generated) inquiries by email, github issues, and discord messages about the licensing of data, most of them asking about permission to use the data commercially. The nflverse's CC licenses, along with fair use exceptions, are sufficient for most non-commercial projects. The nflverse itself does not care if you want to use our datasets in commercial projects, as long as the attribution and share-alike clauses are respected, but does not provide any warranty or bear any legal responsibility for how you use the data in commercial projects. If you are worried about potential legal issues stemming from your commercial use of the data, you should consult a lawyer. 
+
+We will ignore any further inquiries on the topic of licensing.

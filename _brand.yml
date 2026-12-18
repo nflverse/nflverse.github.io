@@ -1,0 +1,35 @@
+# nflverse default colours (brighter versions of the logo's, on midnight blue) and fonts (Kanit and Fira Code are
+# also on the package sites).
+# Moves to the shared pkgdown template once that exists.
+meta:
+  name: nflverse
+  link: https://nflverse.com
+color:
+  palette:
+    midnight: "#0d1322"
+    ink: "#1b2333"
+    mist: "#f1f4fb"
+    pink: "#ff5c8a"
+    yellow: "#ffb547"
+    green: "#1fc7a6"
+    blue: "#4d8dff"
+    lavender: "#a78bfa"
+typography:
+  fonts:
+    - family: Figtree
+      source: google
+      weight: [400, 500, 600]
+      style: [normal, italic]
+    - family: Kanit
+      source: google
+      weight: [400, 500, 600]
+      style: [normal]
+    - family: Fira Code
+      source: google
+      weight: [400, 500]
+      style: [normal]
+  base: Figtree
+  headings:
+    family: Kanit
+    weight: 500
+  monospace: Fira Code

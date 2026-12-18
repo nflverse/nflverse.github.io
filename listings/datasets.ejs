@@ -1,0 +1,25 @@
+```{=html}
+<table class="nv-data" data-filter="datasets" data-quarto-disable-processing="true">
+<thead><tr><th scope="col">Dataset</th><th scope="col">Seasons</th><th scope="col">Load it with</th><th scope="col">Updates</th></tr></thead>
+<% const groups = [...new Set(items.map(i => i.group))]; %>
+<% for (const g of groups) { %>
+<tbody data-group="<%= g %>">
+<tr class="nv-group"><th colspan="4" scope="rowgroup"><span class="nv-hex"></span><%= g %></th></tr>
+<% for (const d of items.filter(i => i.group === g)) {
+   const status = !d.status ? "" : d.status.startsWith("#")
+     ? `https://status.nflverse.com/?q=${d.status.slice(1)}#releases`
+     : `https://status.nflverse.com/?q=${d.status}#schedule`; %>
+<tr class="nv-row">
+<th scope="row"><span class="nv-name"><%= d.title %></span><br><%= d.description %>
+<% if (d.dictionary) { %><div class="nv-sub">Dictionary: <% for (const t of d.dictionary) { %><a href="https://nflverse.github.io/dictionary/#<%= t %>"><%= t %></a> <% } %></div><% } %></th>
+<td class="nv-seasons"><%= d.seasons || "" %></td>
+<td class="nv-load"><code><%= d.fn %>()</code>
+<div class="nv-sub"><a href="<%= d.path %>">R</a><% if (d.missing !== "python") { %><a href="https://nflreadpy.nflverse.com/api/load_functions/#nflreadpy.<%= d.fn %>">Python</a><% } %><% if (d.missing !== "julia") { %><a href="https://julia.nflverse.com/stable/loaders/">Julia</a><% } %></div></td>
+<td><% if (status) { %><% if (d.crons) { %><details class="nv-schedule" data-crons="<%= d.crons.join("|") %>"><summary>Schedule</summary>
+<% } %><% for (const u of d.updates) { %><div><%= u %></div><% } %><% if (d.crons) { %></details><% } %><div class="nv-sub"><a href="<%= status %>">Status</a></div><% } else { %>By the <a href="https://www.ffverse.com">ffverse</a><% } %></td>
+</tr>
+<% } %>
+</tbody>
+<% } %>
+</table>
+```

@@ -1,0 +1,7 @@
+# News published on other sites, shown in the news list. An entry looks like this:
+# - title: "Title"
+#   path: https://example.com/post
+#   date: 2027-01-15
+#   author: First Last
+#   description: One or two sentences.
+[]

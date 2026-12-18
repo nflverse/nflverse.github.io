@@ -1,0 +1,322 @@
+/*-- scss:defaults --*/
+$enable-rounded: true;
+$border-radius: 8px;
+$border-radius-sm: 6px;
+$border-radius-lg: 12px;
+$navbar-padding-y: .35rem;
+$h2-font-size: 1.9rem;
+
+/*-- scss:rules --*/
+// One colour per group of datasets and projects, brighter versions of the logo's
+$groups: (
+  "Games and plays": #ff5c8a,
+  "Players and teams": #4d8dff,
+  "Stats": #1fc7a6,
+  "Transactions": #ffb547,
+  "Fantasy": #a78bfa,
+  // Community projects
+  "Stats and rankings": #4d8dff,
+  "Tools": #1fc7a6,
+  "Games": #ffb547,
+  "Packages and data": #a78bfa
+);
+@each $name, $color in $groups {
+  [data-group="#{$name}"] { --nv-group: #{$color}; }
+}
+.nv-hex {
+  display: inline-block;
+  width: .85em;
+  height: .98em;
+  background: var(--nv-group);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+// Kanit merges the f and l of nflverse into one character
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .navbar-brand, .navbar-title, .nv-headline, .nv-group {
+  font-variant-ligatures: no-common-ligatures;
+}
+
+// Headings without Quarto's rule below
+h2, .h2 { border-bottom: 0; padding-bottom: 0; }
+.quarto-title .title { font-size: 2.6rem; margin-top: 1rem; }
+
+// Menu: darker than the hero, with the current page underlined
+#quarto-header { border-bottom: 1px solid #27324b; }
+.navbar-brand-container .navbar-logo { max-height: 38px; }
+.navbar-brand, .navbar-title { font-family: Kanit, sans-serif; font-size: 1.4rem; }
+.navbar .nav-link { font-size: 1.05rem; font-weight: 500; }
+@media (min-width: 992px) {
+  .navbar .navbar-nav.me-auto { gap: .6rem; }
+  .navbar .navbar-nav.me-auto .nav-link { box-shadow: inset 0 -3px 0 transparent; }
+  // Posts (news/_metadata.yml) belong to News, two pages to the Community menu;
+  // Quarto only marks the page itself
+  .navbar .navbar-nav.me-auto .nav-link.active,
+  .nv-community .navbar .navbar-nav.me-auto .dropdown-toggle,
+  .nv-news .navbar .navbar-nav.me-auto .nav-link[href*="/news/"]:not(.dropdown-toggle) { box-shadow: inset 0 -3px 0 #4d8dff; }
+}
+div.sourceCode, pre.sourceCode { border: 0; border-radius: 10px; }
+div.sourceCode { background: var(--nv-soft); }
+div.sourceCode pre { padding: 1.1rem 1.25rem; margin: 0; background: transparent; }
+
+// One faint light in the top middle of the other pages, only in dark mode
+// (--nv-glow is 0% in light mode)
+body:not(:has(.nv-hero)) {
+  background: $body-bg radial-gradient(48rem 20rem at 50% 0, color-mix(in srgb, #3062ff var(--nv-glow), transparent), transparent 70%) no-repeat;
+}
+
+// Pages with running text start at the same left edge as the tables
+// (page-layout: full), but keep their lines readable
+.nv-text main.content > :not(.quarto-listing) { max-width: 50rem; }
+
+// Inline code: a flat, tight box that stays clear of the lines around it
+p code:not(.sourceCode), li code:not(.sourceCode), td code:not(.sourceCode) {
+  padding: .05em .3em;
+  border-radius: 4px;
+  font-size: .86em;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+// Links to help pages (scripts/link-functions.ts): normal links in text, in code
+// blocks they keep the colours of the code
+code a.nv-fn:any-link { color: $link-color; text-decoration: underline; }
+div.sourceCode code a.nv-fn:any-link {
+  color: inherit;
+  text-decoration: underline dotted from-font;
+  text-underline-offset: .25em;
+  &:hover { text-decoration-style: solid; }
+}
+
+// Home
+.nv-wrap { max-width: calc(1135px + 3rem); margin-inline: auto; padding-inline: 1.5rem; }
+.nv-hero {
+  --nv-size: 410px;
+  position: relative;
+  // Soft light in two corners of a midnight sky
+  background:
+    linear-gradient(transparent 75%, var(--nv-fade)),
+    radial-gradient(46rem 26rem at 0% 0%, rgba(48, 98, 255, .32), transparent 70%),
+    radial-gradient(44rem 24rem at 100% 88%, rgba(20, 190, 165, .36), transparent 70%),
+    #0b1120;
+  color: #f5f7fc;
+  overflow: hidden;
+  .nv-wrap { padding-block: 4rem; }
+  .nv-headline {
+    font-family: Kanit, sans-serif;
+    font-weight: 500;
+    font-size: clamp(2.4rem, 4.6vw, 3.4rem);
+    line-height: 1.04;
+    letter-spacing: -.01em;
+    max-width: 10.5em;
+    margin-bottom: 1rem;
+    text-wrap: balance;
+  }
+  p { font-size: 1.2rem; line-height: 1.55; max-width: 29em; margin-bottom: 1.5rem; }
+  .btn { padding: .65rem 1.2rem; font-weight: 500; margin: 0 .5rem .5rem 0; }
+  .nv-btn { background: #ffffff; color: #111a2e; &:hover { background: #dbe5ff; } }
+  .nv-btn-quiet { color: #f5f7fc; border: 1px solid rgba(255, 255, 255, .45); &:hover { color: #ffffff; border-color: #ffffff; background: rgba(255, 255, 255, .1); } }
+}
+// The logo's galaxy: arms and package logos turn around the football. The logos
+// turn the other way at the same speed, which keeps them upright.
+.nv-galaxy {
+  position: absolute;
+  width: var(--nv-size);
+  height: var(--nv-size);
+  top: calc(50% - var(--nv-size) / 2);
+  right: max(1.5rem, calc(50vw - 567px));
+  > img, .nv-orbit, .nv-orbit > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .nv-orbit { animation: nv-turn 80s linear infinite; }
+  span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18%;
+    margin: -10.4% 0 0 -9%;
+    transform: rotate(calc(var(--i) * 60deg)) translateY(calc(var(--nv-size) * -.375)) rotate(calc(var(--i) * -60deg));
+  }
+  span img { display: block; width: 100%; aspect-ratio: 439 / 508; object-fit: contain; filter: drop-shadow(0 0 1px #c5d3f5); animation: nv-turn 80s linear infinite reverse; }
+  &.nv-paused .nv-orbit, &.nv-paused span img { animation-play-state: paused; }
+}
+.nv-pause {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #dbe5ff;
+  line-height: 1;
+  &:hover { background: rgba(255, 255, 255, .18); color: #fff; }
+  &:focus-visible { outline: 2px solid #ffffff; }
+}
+@keyframes nv-turn { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .nv-galaxy .nv-orbit, .nv-galaxy span img { animation: none; }
+  .nv-pause { display: none; }
+}
+.nv-start {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 3.5rem;
+  padding: 4.5rem 0 2.5rem;
+  h2 { margin-top: 0; }
+  .panel-tabset { margin: 0; }
+}
+.panel-tabset {
+  .nav-tabs { border: 0; gap: .25rem; }
+  .nav-tabs .nav-link { border: 0; border-radius: 999px; padding: .3rem 1rem; color: var(--nv-muted); background: transparent; }
+  .nav-tabs .nav-link:hover { color: inherit; background: var(--nv-soft); }
+  .nav-tabs .nav-link.active { background: var(--nv-chip); color: var(--nv-chip-fg); }
+  .tab-content { border: 0; padding: .9rem 0 0; }
+}
+
+// News lists
+.quarto-listing-default .quarto-post {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: .25rem;
+  border: 0;
+  padding: 0;
+  margin-bottom: 2.5rem;
+  .metadata, .metadata a { display: flex; gap: 1rem; width: auto; max-width: none; padding: 0; color: var(--nv-muted); }
+  .body { width: auto; max-width: 46rem; padding: 0; }
+  // Preview image next to the text, if the post has one
+  .listing-item-img-placeholder { display: none; }
+  &:has(.thumbnail img) {
+    max-width: 62rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    grid-template-rows: auto 1fr;
+    column-gap: 2rem;
+    .metadata { grid-area: 1 / 1; }
+    .body { grid-area: 2 / 1; }
+    .thumbnail { grid-area: 1 / 2 / span 2; width: auto; max-width: none; padding: 0; margin: .3rem 0 0; }
+    .thumbnail img { display: block; width: 100%; max-width: none; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin: 0; border: 1px solid var(--nv-line); border-radius: 10px; }
+  }
+  .body .listing-title { font-size: 1.6rem; margin: 0 0 .45rem; }
+}
+
+// News posts: header and notes
+#title-block-header.quarto-title-block.default {
+  &:has(.quarto-title-meta-contents) .description { margin-top: .6rem; font-size: 1.2rem; line-height: 1.5; }
+  .quarto-title-meta { display: flex; flex-wrap: wrap; gap: .8rem 2.8rem; margin-bottom: 1.5rem; }
+  .quarto-title-meta .quarto-title-meta-heading { text-transform: none; color: var(--nv-muted); opacity: 1; }
+}
+div.callout.callout-style-default {
+  border-color: var(--nv-line);
+  border-left-color: $link-color;
+  > div.callout-header { background-color: var(--nv-soft) !important; }
+}
+
+// Packages
+.nv-packages {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 2.5rem;
+  margin: 1.5rem 0 4rem;
+}
+.nv-package {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 1.3rem;
+  align-items: start;
+  .nv-logo img { display: block; width: 104px; height: 120px; object-fit: contain; }
+  // The fill reaches past the text without moving it. The title's link covers
+  // the whole area, the links in .nv-meta and the install
+  // command (to select it) stay on top of it.
+  position: relative;
+  padding: 1.1rem;
+  margin: -1.1rem;
+  border-radius: 14px;
+  transition: background-color .15s, box-shadow .15s;
+  &:hover, &:has(h3 a:focus-visible) { background: var(--nv-soft); }
+  h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .nv-meta a, code { position: relative; z-index: 1; }
+  h3 { margin: 0 0 .3rem; font-size: 1.4rem; }
+  h3 a { color: inherit; text-decoration: none; }
+  p { margin: 0 0 .5rem; }
+}
+.nv-first .nv-package {
+  grid-template-columns: 1fr;
+  align-content: start;
+  background: var(--nv-soft);
+  padding: 1.75rem;
+  margin: 0;
+  &:hover, &:has(h3 a:focus-visible) { background: var(--nv-hover); box-shadow: inset 0 0 0 1px $link-color; }
+  .nv-logo img { width: 139px; height: 160px; }
+  h3 { font-size: 1.7rem; }
+  code { background: transparent; padding: 0; }
+}
+.nv-lang { color: var(--nv-muted); font-weight: 500; }
+.nv-meta { color: var(--nv-muted); font-size: .9rem; display: flex; gap: .9rem; flex-wrap: wrap; align-items: center; img { height: 20px; } }
+
+// Data
+.nv-controls { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; margin: 1.8rem 0 1rem; }
+.nv-filter { width: 17rem; }
+.nv-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.nv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  border: 0;
+  border-radius: 999px;
+  padding: .35rem .9rem;
+  background: var(--nv-soft);
+  color: inherit;
+  font-size: .95rem;
+  &:hover { background: var(--nv-line); }
+  &[aria-pressed="true"] { background: var(--nv-chip); color: var(--nv-chip-fg); }
+  &:focus-visible { outline: 2px solid $link-color; outline-offset: 2px; }
+}
+table.nv-data {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  th, td { padding: 1rem 1.5rem 1rem 0; border-bottom: 1px solid var(--nv-line); vertical-align: top; text-align: left; }
+  thead th { position: sticky; top: var(--nv-top, 0); z-index: 2; background: $body-bg; padding-block: .7rem; font-weight: 500; color: var(--nv-muted); }
+  tbody th { font-weight: 400; }
+  .nv-group th { font-family: Kanit, sans-serif; font-weight: 500; font-size: 1.5rem; padding: 2.4rem 0 .5rem; border-bottom: 2px solid var(--nv-group); }
+  .nv-group .nv-hex { margin-right: .6rem; vertical-align: -.08em; }
+  .nv-name { font-weight: 600; font-size: 1.08rem; }
+  .nv-seasons { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .nv-load { white-space: nowrap; }
+  .nv-sub, summary { color: var(--nv-muted); font-size: .92rem; }
+  .nv-sub a + a { margin-left: .7rem; }
+  td:last-child { min-width: 16rem; padding-right: 0; }
+  .nv-next { font-weight: 500; }
+  details { font-size: .92rem; margin: 0; }
+  summary { width: fit-content; }
+}
+
+@media (min-width: 768px) { .nv-hero p { max-width: min(29em, 48vw); } }
+@media (max-width: 991px) {
+  .nv-start { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-top: 3rem; }
+  .nv-hero { --nv-size: 330px; }
+  table.nv-data {
+    thead { display: none; }
+    &, tbody, tr, th, td { display: block; border: 0; padding: .1rem 0; }
+    tbody tr { padding: 1rem 0; border-bottom: 1px solid var(--nv-line); }
+    tbody tr.nv-group { border: 0; padding-bottom: 0; }
+    td:last-child { min-width: 0; }
+    tbody[hidden], tbody tr[hidden] { display: none; }
+  }
+}
+@media (max-width: 767px) {
+  .nv-hero {
+    --nv-size: 320px;
+    .nv-wrap { padding-block: 2.5rem 350px; }
+  }
+  .nv-galaxy { top: auto; bottom: 1rem; right: calc(50% - var(--nv-size) / 2); }
+  .nv-filter { width: 100%; }
+  .quarto-listing-default .quarto-post:has(.thumbnail img) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    .thumbnail { grid-area: 1 / 1; margin: 0 0 .6rem; }
+    .metadata { grid-area: 2 / 1; }
+    .body { grid-area: 3 / 1; }
+  }
+  .quarto-title .title { font-size: 2.2rem; }
+}

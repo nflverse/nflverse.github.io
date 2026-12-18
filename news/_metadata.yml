@@ -1,0 +1,5 @@
+# Defaults for the news posts
+toc: true
+toc-depth: 3
+page-layout: full
+body-classes: nv-news nv-text

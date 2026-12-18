@@ -1,0 +1,216 @@
+# The datasets on data.qmd.
+# - workflow: the one that updates the dataset. scripts/schedule.ts takes its
+#   times from the droplet's crontab. `months` keeps only these months, for a
+#   dataset that the workflow skips in the others.
+# - updates: text for datasets without a workflow in the crontab.
+# - status: search term for the schedule on the status page, or #tag for a
+#   release that isn't in the schedule.
+# - dictionary: tables of nflverse/dictionary.
+# - missing: a language without the load function.
+- title: Play-by-play
+  group: Games and plays
+  path: https://nflreadr.nflverse.com/reference/load_pbp.html
+  fn: load_pbp
+  description: "Every play with expected points, win probability and more. Seasons before 2001 are no longer supported."
+  seasons: "1999+"
+  workflow: nflverse-pbp/update_data.yaml
+  status: "pbp"
+  dictionary: [pbp]
+- title: Schedules
+  group: Games and plays
+  path: https://nflreadr.nflverse.com/reference/load_schedules.html
+  fn: load_schedules
+  description: "Games and results with betting lines, venue and weather."
+  seasons: "1999+"
+  workflow: nflverse-games/update_games.yaml
+  status: "schedules"
+  dictionary: [schedules]
+- title: Participation
+  group: Games and plays
+  path: https://nflreadr.nflverse.com/reference/load_participation.html
+  fn: load_participation
+  description: "Players on the field, formation and coverage for each play."
+  seasons: "2016+"
+  updates: ["Once a year, after the postseason"]
+  status: "#pbp_participation"
+  dictionary: [participation]
+- title: FTN charting
+  group: Games and plays
+  path: https://nflreadr.nflverse.com/reference/load_ftn_charting.html
+  fn: load_ftn_charting
+  description: "Manual charting of each play by FTN Data."
+  seasons: "2022+"
+  workflow: nflverse-ftn/update_ftn.yaml
+  status: "ftn_charting"
+  dictionary: [ftn_charting]
+- title: Officials
+  group: Games and plays
+  path: https://nflreadr.nflverse.com/reference/load_officials.html
+  fn: load_officials
+  description: "Officials assigned to each game."
+  seasons: "2001+"
+  workflow: nflverse-rosters/update_data.yaml
+  status: "officials"
+  dictionary: [officials]
+- title: Players
+  group: Players and teams
+  path: https://nflreadr.nflverse.com/reference/load_players.html
+  fn: load_players
+  description: "One row per player, with IDs on other platforms. Use it to join datasets."
+  workflow: nflverse-players/update_players.yaml
+  status: "players"
+  dictionary: [players]
+- title: Rosters
+  group: Players and teams
+  path: https://nflreadr.nflverse.com/reference/load_rosters.html
+  fn: load_rosters
+  description: "Season rosters."
+  seasons: "1920+"
+  workflow: nflverse-rosters/update_data.yaml
+  status: "weekly_rosters"
+  dictionary: [rosters]
+- title: Weekly rosters
+  group: Players and teams
+  path: https://nflreadr.nflverse.com/reference/load_rosters_weekly.html
+  fn: load_rosters_weekly
+  description: "Rosters for each week of a season."
+  seasons: "2002+"
+  workflow: nflverse-rosters/update_data.yaml
+  status: "weekly_rosters"
+- title: Depth charts
+  group: Players and teams
+  path: https://nflreadr.nflverse.com/reference/load_depth_charts.html
+  fn: load_depth_charts
+  description: "Depth charts of every team. The format changed in 2025."
+  seasons: "2001+"
+  workflow: nflverse-rosters/update_data.yaml
+  status: "depth_charts"
+  dictionary: [depth_charts]
+- title: Injuries
+  group: Players and teams
+  path: https://nflreadr.nflverse.com/reference/load_injuries.html
+  fn: load_injuries
+  description: "Weekly injury reports and practice participation."
+  seasons: "2009+"
+  workflow: nflverse-rosters/update_data.yaml
+  months: [9, 10, 11, 12, 1, 2]
+  status: "injuries"
+  dictionary: [injuries]
+- title: Teams
+  group: Players and teams
+  path: https://nflreadr.nflverse.com/reference/load_teams.html
+  fn: load_teams
+  description: "Team names, colors and logos."
+  updates: ["By hand, when something changes"]
+  status: "#teams"
+- title: Player stats
+  group: Stats
+  path: https://nflreadr.nflverse.com/reference/load_player_stats.html
+  fn: load_player_stats
+  description: "Stats of every player by week or season."
+  seasons: "1999+"
+  workflow: nflverse-pbp/update_data.yaml
+  status: "stats_player"
+  dictionary: [player_stats_week, player_stats_reg]
+- title: Team stats
+  group: Stats
+  path: https://nflreadr.nflverse.com/reference/load_team_stats.html
+  fn: load_team_stats
+  description: "Stats of every team by week or season."
+  seasons: "1999+"
+  workflow: nflverse-pbp/update_data.yaml
+  status: "stats_team"
+  dictionary: [team_stats_week, team_stats_reg]
+  missing: julia
+- title: Next Gen Stats
+  group: Stats
+  path: https://nflreadr.nflverse.com/reference/load_nextgen_stats.html
+  fn: load_nextgen_stats
+  description: "Weekly passing, receiving and rushing stats from NFL Next Gen Stats."
+  seasons: "2016+"
+  workflow: ngs-data/update_ngs.yaml
+  status: "nextgen_stats"
+  dictionary: [ngs_passing, ngs_receiving, ngs_rushing]
+- title: PFR advanced stats
+  group: Stats
+  path: https://nflreadr.nflverse.com/reference/load_pfr_advstats.html
+  fn: load_pfr_advstats
+  description: "Advanced passing, rushing, receiving and defense stats from Pro Football Reference."
+  seasons: "2018+"
+  workflow: nflverse-pfr/update_data.yaml
+  status: "pfr_advstats"
+  dictionary: [pfr_passing]
+- title: Snap counts
+  group: Stats
+  path: https://nflreadr.nflverse.com/reference/load_snap_counts.html
+  fn: load_snap_counts
+  description: "Offense, defense and special teams snaps from Pro Football Reference."
+  seasons: "2012+"
+  workflow: nflverse-pfr/update_data.yaml
+  status: "snap_counts"
+  dictionary: [snap_counts]
+- title: ESPN QBR
+  group: Stats
+  path: https://nflreadr.nflverse.com/reference/load_espn_qbr.html
+  fn: load_espn_qbr
+  description: "ESPN's Total QBR by week or season."
+  seasons: "2006+"
+  workflow: nflverse-qbr/update_qbr.yaml
+  status: "espn_data"
+  dictionary: [espn_qbr]
+  missing: python
+- title: Draft picks
+  group: Transactions
+  path: https://nflreadr.nflverse.com/reference/load_draft_picks.html
+  fn: load_draft_picks
+  description: "Every draft pick, with career stats from Pro Football Reference."
+  seasons: "1980+"
+  workflow: nflverse-pfr/update_draft_picks.yaml
+  status: "draft_picks"
+  dictionary: [draft_picks]
+- title: Combine
+  group: Transactions
+  path: https://nflreadr.nflverse.com/reference/load_combine.html
+  fn: load_combine
+  description: "Measurements and drill results from the NFL Combine."
+  seasons: "2000+"
+  workflow: nflverse-pfr/update_combine.yaml
+  status: "combine"
+  dictionary: [combine]
+- title: Contracts
+  group: Transactions
+  path: https://nflreadr.nflverse.com/reference/load_contracts.html
+  fn: load_contracts
+  description: "Current and historical contracts from OverTheCap."
+  workflow: rotc/update_otc.yaml
+  status: "contracts"
+  dictionary: [contracts]
+- title: Trades
+  group: Transactions
+  path: https://nflreadr.nflverse.com/reference/load_trades.html
+  fn: load_trades
+  description: "Trades of players and draft picks."
+  seasons: "2002+"
+  updates: ["When Lee Sharpe's trade file changes"]
+  status: "#trades"
+  dictionary: [trades]
+- title: Fantasy player IDs
+  group: Fantasy
+  path: https://nflreadr.nflverse.com/reference/load_ff_playerids.html
+  fn: load_ff_playerids
+  description: "Player IDs on fantasy platforms, from DynastyProcess."
+  dictionary: [ff_playerids]
+- title: Fantasy rankings
+  group: Fantasy
+  path: https://nflreadr.nflverse.com/reference/load_ff_rankings.html
+  fn: load_ff_rankings
+  description: "Expert consensus rankings from FantasyPros, collected by DynastyProcess."
+  seasons: "2019+"
+  dictionary: [ff_rankings]
+- title: Fantasy opportunity
+  group: Fantasy
+  path: https://nflreadr.nflverse.com/reference/load_ff_opportunity.html
+  fn: load_ff_opportunity
+  description: "Expected fantasy points from the ffopportunity model."
+  seasons: "2006+"
+  dictionary: [ff_opportunity_weekly, ff_opportunity_pbp_pass, ff_opportunity_pbp_rush]

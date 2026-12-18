@@ -1,0 +1,36 @@
+---
+title: Community
+description: Where to get help, how to contribute, and where to share your work.
+page-layout: full
+body-classes: nv-community nv-text
+---
+
+## Get help
+
+Ask on the [nflverse Discord](https://discord.com/invite/5Er2FBnnQa). It is the
+fastest way to reach the maintainers and other users.
+
+If data looks out of date, check the [status page](https://status.nflverse.com)
+first: it shows whether an update failed.
+
+## Report a problem
+
+Open an issue in the repository of the package, linked on the
+[packages page](packages.qmd). If you don't know where a problem belongs, ask on
+Discord.
+
+## Contribute
+
+Fixes to code and documentation are welcome. For bigger changes, open an issue
+first. The [contributing guide](https://github.com/nflverse/.github/blob/main/.github/CONTRIBUTING.md)
+has the details, and our [code of conduct](https://github.com/nflverse/.github/blob/main/.github/CODE_OF_CONDUCT.md)
+applies everywhere in the nflverse.
+
+## Share your work
+
+[Open Source Football](https://opensourcefootball.com) publishes football
+analyses with their code, from anybody who wants to
+[contribute one](https://opensourcefootball.com/contributing.html).
+
+Have you built a website, an app, a game or a package with nflverse? Add it to the
+[community projects](projects.qmd).

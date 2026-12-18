@@ -1,0 +1,13 @@
+---
+title: News
+description: Releases and updates from the nflverse.
+page-layout: full
+listing:
+  contents: ["*/index.qmd", elsewhere.yml]
+  sort: "date desc"
+  type: default
+  fields: [date, title, description, author, image]
+  date-format: "D MMMM YYYY"
+  feed: true
+include-after-body: ../listings/theme-images.html
+---

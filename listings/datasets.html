@@ -1,0 +1,67 @@
+<script>
+// The next update of each dataset (data.qmd), worked out from the cron lines in
+// data-crons. Without scripts, the schedules are there.
+(() => {
+  // Next update: the crontab runs in New York time
+  const TZ = "America/New_York";
+  const DAY = 864e5;
+  const field = (spec, lo, hi) => {
+    const out = new Set();
+    for (const part of spec.split(",")) {
+      const [range, step = 1] = part.split("/");
+      const [a, b] = range === "*" ? [lo, hi] : range.split("-").map(Number);
+      for (let i = a; i <= (b ?? a); i += +step) out.add(i);
+    }
+    return out;
+  };
+  const wall = new Intl.DateTimeFormat("en-US", {
+    timeZone: TZ, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric",
+  });
+  // New York's wall clock at time t, as if it were UTC
+  const toWall = (t) => {
+    const p = Object.fromEntries(wall.formatToParts(t).map((x) => [x.type, +x.value]));
+    return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute);
+  };
+  const fromWall = (w) => {
+    let t = w - (toWall(w) - w);
+    return t - (toWall(t) - w);
+  };
+  function next(cron, now) {
+    const [mi, ho, dom, mo, dow] = cron.split(" ");
+    const mins = [...field(mi, 0, 59)], hours = [...field(ho, 0, 23)];
+    const months = field(mo, 1, 12), doms = field(dom, 1, 31), dows = field(dow, 0, 7);
+    if (dows.has(7)) dows.add(0);
+    const today = Math.floor(toWall(now) / DAY) * DAY;
+    for (let i = 0; i <= 366; i++) {
+      const d = new Date(today + i * DAY);
+      if (!months.has(d.getUTCMonth() + 1) || !doms.has(d.getUTCDate()) || !dows.has(d.getUTCDay())) continue;
+      const times = hours.flatMap((h) => mins.map((m) => fromWall(+d + (h * 60 + m) * 6e4))).filter((t) => t > now);
+      if (times.length) return Math.min(...times);
+    }
+    return Infinity;
+  }
+  const time = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" });
+  const weekday = new Intl.DateTimeFormat("en-US", { weekday: "short" });
+  const date = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
+  function label(t, now) {
+    const midnight = (x) => new Date(x).setHours(0, 0, 0, 0);
+    const days = Math.round((midnight(t) - midnight(now)) / DAY);
+    const day = days === 0 ? "today" : days === 1 ? "tomorrow" : days < 7 ? weekday.format(t) : date.format(t);
+    return `Next: ${day} ${time.format(t).replace(":00", "").replace(/\s/g, "\u00a0")}`;
+  }
+  const schedules = [...document.querySelectorAll(".nv-schedule")].map((details) => {
+    const line = Object.assign(document.createElement("div"), { className: "nv-next" });
+    details.before(line);
+    return { line, crons: details.dataset.crons.split("|") };
+  });
+  const tick = () => {
+    const now = Date.now();
+    for (const { line, crons } of schedules) {
+      const t = Math.min(...crons.map((c) => next(c, now)));
+      line.textContent = t < Infinity ? label(t, now) : "";
+    }
+  };
+  tick();
+  setInterval(tick, 6e4);
+})();
+</script>

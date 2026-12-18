@@ -1,0 +1,112 @@
+---
+pagetitle: "nflverse: open data and tools for NFL analytics"
+page-layout: custom
+listing:
+  id: latest
+  contents: [news/*/index.qmd, news/elsewhere.yml]
+  sort: "date desc"
+  type: default
+  max-items: 3
+  fields: [date, title, description]
+  date-format: "D MMMM YYYY"
+---
+
+::::: {.nv-hero}
+:::: {.nv-wrap}
+```{=html}
+<!-- Not an <h1>: Quarto would move that out of the hero -->
+<div class="nv-headline" role="heading" aria-level="1">Open data and tools for NFL analytics</div>
+```
+
+The nflverse collects NFL data, from play-by-play to contracts, keeps it up to
+date, and gives you packages to use it in R, Python and Julia. All of it is free.
+
+[See the data](data.qmd){.btn .nv-btn} [Browse the packages](packages.qmd){.btn .nv-btn-quiet}
+::::
+
+```{=html}
+<!-- The package logos orbit the football, see .nv-galaxy in styles/base.scss -->
+<div class="nv-galaxy">
+<div class="nv-orbit" aria-hidden="true">
+<img src="images/galaxy-arms.svg" alt="">
+<span style="--i: 0"><img src="images/nflreadr.svg" alt=""></span>
+<span style="--i: 1"><img src="images/nflfastR.png" alt=""></span>
+<span style="--i: 2"><img src="images/nflplotR.png" alt=""></span>
+<span style="--i: 3"><img src="images/nflseedR.png" alt=""></span>
+<span style="--i: 4"><img src="images/nfl4th.png" alt=""></span>
+<span style="--i: 5"><img src="images/NFLData.png" alt=""></span>
+</div>
+<img src="images/football.svg" alt="" aria-hidden="true">
+<button type="button" class="nv-pause" aria-pressed="false" aria-label="Pause the animation"><i class="bi bi-pause-fill"></i></button>
+</div>
+<script>
+(() => {
+  const button = document.querySelector(".nv-pause");
+  button.addEventListener("click", () => {
+    const paused = button.parentElement.classList.toggle("nv-paused");
+    button.setAttribute("aria-pressed", String(paused));
+    button.firstElementChild.className = `bi bi-${paused ? "play" : "pause"}-fill`;
+  });
+})();
+</script>
+```
+:::::
+
+::::: {.nv-wrap}
+:::: {.nv-start}
+::: {}
+## Get started
+
+Install the package for your language and load some data.
+
+Using something else? Most files are also on the
+[nflverse-data releases](https://github.com/nflverse/nflverse-data/releases), in
+formats such as CSV and Parquet.
+:::
+
+::: {.panel-tabset group="language"}
+## R
+
+```r
+install.packages("nflreadr")
+
+pbp <- nflreadr::load_pbp()
+player_stats <- nflreadr::load_player_stats(2025:2026)
+```
+
+More in the [nflreadr documentation](https://nflreadr.nflverse.com).
+
+## Python
+
+```python
+# pip install nflreadpy
+import nflreadpy as nfl
+
+pbp = nfl.load_pbp()
+player_stats = nfl.load_player_stats([2025, 2026])
+```
+
+You get Polars data frames; `pbp.to_pandas()` converts them. More in the
+[nflreadpy documentation](https://nflreadpy.nflverse.com).
+
+## Julia
+
+```julia
+using Pkg; Pkg.add("NFLData")
+using NFLData
+
+pbp = load_pbp()
+rosters = load_rosters([2025, 2026])
+```
+
+More in the [NFLData.jl documentation](https://julia.nflverse.com/stable/).
+:::
+::::
+
+## Latest news
+
+::: {#latest}
+:::
+
+[All news](news/index.qmd)
+:::::

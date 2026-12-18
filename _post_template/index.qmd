@@ -1,0 +1,27 @@
+---
+title: "nflreadr 1.6.0"
+description: One or two sentences that say what's new. Shown in the news list.
+author:
+  - name: First Last
+    url: https://github.com/your-handle
+date: 2027-01-15
+# Optional preview image for the news list, cropped to 3:2 from its center
+# image: preview.png
+# Remove this line to publish the post
+draft: true
+---
+
+Start with what changed and why it matters to users. No heading is needed before
+the first paragraph.
+
+```r
+install.packages("nflreadr")
+```
+
+## First topic
+
+Functions of nflverse packages are linked to their help pages automatically:
+`nflreadr::load_pbp()`, `load_pbp()` or, for Python, `nfl.load_pbp()`.
+
+Link the issue or pull request of a change, e.g.
+[nflreadr#344](https://github.com/nflverse/nflreadr/pull/344).

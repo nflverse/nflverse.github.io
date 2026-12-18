@@ -1,0 +1,57 @@
+<script>
+// Filter box and group buttons of a table (data.qmd, projects.qmd). `data-filter`
+// of the table says what its rows are. Without scripts, the whole table is there.
+(() => {
+  const table = document.querySelector("table[data-filter]");
+  const what = table.dataset.filter;
+  const el = (tag, props = {}, ...children) => {
+    const e = Object.assign(document.createElement(tag), props);
+    e.append(...children);
+    return e;
+  };
+
+  // Filter
+  const input = el("input", { type: "search", className: "form-control nv-filter", placeholder: `Filter ${what}` });
+  input.setAttribute("aria-label", `Filter ${what}`);
+  const none = el("p", { textContent: `No ${what} match.`, hidden: true });
+  none.setAttribute("role", "status");
+  let group = "";
+  const buttons = ["", ...[...table.tBodies].map((b) => b.dataset.group)].map((g) => {
+    const b = el("button", { type: "button", className: "nv-chip" });
+    if (g) b.append(el("span", { className: "nv-hex" }));
+    b.append(g || "All");
+    b.dataset.group = g;
+    b.setAttribute("aria-pressed", String(!g));
+    b.addEventListener("click", () => {
+      group = g;
+      for (const o of buttons) o.setAttribute("aria-pressed", String(o === b));
+      update();
+    });
+    return b;
+  });
+  const chips = el("div", { className: "nv-chips" }, ...buttons);
+  chips.setAttribute("role", "group");
+  chips.setAttribute("aria-label", `Groups of ${what}`);
+  table.before(el("div", { className: "nv-controls" }, input, chips));
+  table.after(none);
+  function update() {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const body of table.tBodies) {
+      let any = false;
+      for (const row of body.querySelectorAll(".nv-row")) {
+        const text = row.textContent.toLowerCase();
+        row.hidden = (group && body.dataset.group !== group) || !words.every((w) => text.includes(w));
+        if (!row.hidden) { any = true; shown++; }
+      }
+      body.hidden = !any;
+    }
+    none.hidden = shown > 0;
+  }
+  input.addEventListener("input", update);
+
+  // The header sticks right below the menu
+  const menu = document.querySelector("#quarto-header");
+  new ResizeObserver(() => table.style.setProperty("--nv-top", `${menu.offsetHeight}px`)).observe(menu);
+})();
+</script>

@@ -1,0 +1,56 @@
+name: Submit a community project
+description: Get your website, app, game or package listed on nflverse.com
+title: "Project: "
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name of the project
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Link
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: group
+    attributes:
+      label: What is it?
+      options:
+        - Stats and rankings
+        - Tools
+        - Games
+        - Packages and data
+    validations:
+      required: true
+  - type: input
+    id: description
+    attributes:
+      label: Description
+      description: One plain sentence that says what people can do with it.
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Credit
+      description: The name to show on the website. Leave it empty to show none.
+  - type: input
+    id: nflverse
+    attributes:
+      label: How does it use the nflverse?
+      placeholder: Play-by-play from nflreadr
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Please confirm
+      options:
+        - label: This is my project, or I may submit it for the author.
+          required: true
+        - label: It follows the rules under "What we list" on the projects page.
+          required: true

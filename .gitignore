@@ -1,0 +1,5 @@
+/.quarto/
+/_site/
+/data/*.generated.*
+.DS_Store
+**/*.quarto_ipynb

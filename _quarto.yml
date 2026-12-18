@@ -1,0 +1,74 @@
+project:
+  type: website
+  output-dir: _site
+  pre-render: scripts/schedule.ts
+  post-render: scripts/link-functions.ts
+  resources:
+    # Dark versions of preview images, see listings/theme-images.html
+    - "news/**/*-dark.*"
+  render:
+    - "*.qmd"
+    - "news/**/*.qmd"
+
+brand: _brand.yml
+
+shortcodes:
+  - scripts/year.lua
+
+website:
+  title: nflverse
+  description: Open data and tools for NFL analytics in R, Python and Julia.
+  site-url: https://nflverse.com
+  favicon: images/favicon.png
+  open-graph:
+    image: images/social-preview.png
+  twitter-card:
+    image: images/social-preview.png
+  search: true
+  navbar:
+    pinned: true
+    logo: images/nflverse.png
+    logo-alt: nflverse
+    left:
+      - text: Packages
+        href: packages.qmd
+      - text: Data
+        href: data.qmd
+      - text: News
+        href: news/index.qmd
+      - text: Community
+        menu:
+          - text: Help and contributing
+            href: community.qmd
+          - text: Projects
+            href: projects.qmd
+      - text: Citation
+        href: citation.qmd
+      - text: Status
+        href: https://status.nflverse.com
+    right:
+      - icon: discord
+        href: https://discord.com/invite/5Er2FBnnQa
+        aria-label: nflverse Discord
+      - icon: github
+        href: https://github.com/nflverse
+        aria-label: nflverse on GitHub
+      - icon: rss
+        href: news/index.xml
+        aria-label: RSS feed of the news
+  page-footer:
+    left: "Site content [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Licensing of the data](/data.qmd#licensing) · Not affiliated with the NFL"
+    right:
+      - text: Open Source Football
+        href: https://opensourcefootball.com
+      - text: ffverse
+        href: https://www.ffverse.com
+
+format:
+  html:
+    theme:
+      light: [cosmo, brand, styles/base.scss, styles/light.scss]
+      dark: [darkly, brand, styles/base.scss, styles/dark.scss]
+    respect-user-color-scheme: true
+    toc: false
+    code-copy: true

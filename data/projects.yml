@@ -1,0 +1,22 @@
+# The community projects on projects.qmd, sorted by name within each group.
+# - group: Stats and rankings, Tools, Games, or Packages and data
+# - author: the name the author wants to be credited with; leave it out if unknown
+- title: NFLGameData.com
+  group: Stats and rankings
+  path: https://nflgamedata.com
+  author: Lee Sharpe
+  description: Schedules, standings and a prediction game.
+- title: RBSDM.com
+  group: Stats and rankings
+  path: https://rbsdm.com
+  author: Ben Baldwin and Sebastian Carl
+  description: Efficiency of teams and quarterbacks, 4th down decisions, team ratings and playoff odds.
+- title: What if? NFL Clinching Scenarios
+  group: Tools
+  path: https://nfl-what-if.mrcaseb.com
+  author: Sebastian Carl
+  description: Pick the remaining games and see who clinches or is eliminated.
+- title: ffverse
+  group: Packages and data
+  path: https://www.ffverse.com
+  description: R packages for fantasy football.

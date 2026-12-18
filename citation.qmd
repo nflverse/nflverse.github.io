@@ -1,0 +1,48 @@
+---
+title: Citation
+description: Who is behind the nflverse, and how to cite it.
+page-layout: full
+body-classes: nv-text
+---
+
+## Authors
+
+The nflverse is written and maintained by
+
+- [Sebastian Carl](https://mrcaseb.com)
+- [Ben Baldwin](https://bsky.app/profile/rbsdm.com)
+- [Lee Sharpe](https://twitter.com/LeeSharpeNFL)
+- [Tan Ho](https://tanho.ca)
+- [John Edwards](https://johnbedwards.io)
+
+with the help of many contributors to the [packages](packages.qmd).
+
+## Cite the nflverse
+
+To cite the nflverse as a whole, please use:
+
+> Carl S, Baldwin B, Sharpe L, Ho T, Edwards J ({{< year >}}). *nflverse: Open
+> Data and Tools for NFL Analytics*. <https://nflverse.com>.
+
+```bibtex
+@Misc{nflverse,
+  title = {{nflverse}: Open Data and Tools for {NFL} Analytics},
+  author = {Sebastian Carl and Ben Baldwin and Lee Sharpe
+            and Tan Ho and John Edwards},
+  year = {{< year >}},
+  url = {https://nflverse.com},
+}
+```
+
+## Cite a package
+
+If you mainly used one package, cite that package. R prints its citation:
+
+```r
+citation("nflfastR")
+```
+
+## Credit the data
+
+The licenses of the data ask for attribution too, see
+[Licensing](data.qmd#licensing).

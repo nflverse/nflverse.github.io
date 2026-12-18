@@ -1,0 +1,37 @@
+---
+title: Community projects
+description: Websites, apps, games and packages that people have built around the nflverse.
+page-layout: full
+body-classes: nv-community
+listing:
+  id: projects
+  contents: data/projects.yml
+  template: listings/projects.ejs
+  sort: false
+include-after-body: listings/filter.html
+---
+
+::: {.nv-submit}
+[Submit your project](https://github.com/nflverse/nflverse.github.io/issues/new?template=project.yml){.btn .btn-primary}
+or see [what we list](#what-we-list).
+:::
+
+::: {#projects}
+:::
+
+## What we list
+
+Projects that
+
+- use nflverse data or packages, or help people who do,
+- are about the NFL,
+- are online and can be used for free, at least in large part,
+- don't sell betting picks.
+
+[Submit yours](https://github.com/nflverse/nflverse.github.io/issues/new?template=project.yml)
+with a short form on GitHub. No GitHub account? Tell us on
+[Discord](https://discord.com/invite/5Er2FBnnQa).
+
+These projects are independent of the nflverse: a place in the list isn't an
+endorsement. If yours is listed and you want to change or remove the entry, use the
+same ways to reach us.

@@ -1,0 +1,60 @@
+# The packages on packages.qmd. `registry` is cran, pypi or omitted. Packages with
+# `install` come first, under "Start here".
+- title: nflreadr
+  install: 'install.packages("nflreadr")'
+  language: R
+  registry: cran
+  path: https://nflreadr.nflverse.com
+  logo: images/nflreadr.svg
+  description: Downloads all nflverse data. The place to start in R.
+  repo: nflverse/nflreadr
+- title: nflfastR
+  language: R
+  registry: cran
+  path: https://nflfastr.com
+  logo: images/nflfastR.png
+  description: Builds clean play-by-play data with expected points and win probability, and computes player and team stats.
+  repo: nflverse/nflfastR
+- title: nflplotR
+  language: R
+  registry: cran
+  path: https://nflplotr.nflverse.com
+  logo: images/nflplotR.png
+  description: Team logos, wordmarks and player headshots in ggplot2 plots and gt tables.
+  repo: nflverse/nflplotR
+- title: nflseedR
+  language: R
+  registry: cran
+  path: https://nflseedr.com
+  logo: images/nflseedR.png
+  description: Simulates NFL seasons and computes standings, with the league's tie-breaking rules.
+  repo: nflverse/nflseedR
+- title: nfl4th
+  language: R
+  registry: cran
+  path: https://www.nfl4th.com
+  logo: images/nfl4th.png
+  description: Calculates the best decision on 4th down.
+  repo: nflverse/nfl4th
+- title: nflverse
+  language: R
+  registry: cran
+  path: https://nflverse.nflverse.com
+  logo: images/nflverse.png
+  description: Installs and loads the nflverse R packages in one step.
+  repo: nflverse/nflverse
+- title: nflreadpy
+  install: 'pip install nflreadpy'
+  language: Python
+  registry: pypi
+  path: https://nflreadpy.nflverse.com
+  logo: images/nflverse.png
+  description: Downloads nflverse data as Polars data frames. The Python port of nflreadr.
+  repo: nflverse/nflreadpy
+- title: NFLData.jl
+  install: 'using Pkg; Pkg.add("NFLData")'
+  language: Julia
+  path: https://julia.nflverse.com/stable/
+  logo: images/NFLData.png
+  description: Downloads nflverse data as a DataFrame, with the same function names as nflreadr.
+  repo: nflverse/NFLData.jl

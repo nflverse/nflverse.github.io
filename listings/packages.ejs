@@ -1,0 +1,24 @@
+```{=html}
+<% const badge = (p) => {
+  const name = p.repo.split("/")[1];
+  const [label, url, api] = p.registry === "cran"
+    ? ["CRAN", `https://cran.r-project.org/package=${name}`, "cran"]
+    : ["PyPI", `https://pypi.org/project/${name}/`, "pypi"];
+  return `<a href="${url}"><img src="https://img.shields.io/${api}/v/${name}?style=flat-square&label=${label}&color=2b51cc" alt="Version on ${label}"></a>`;
+}; %>
+<% const card = (p) => `
+<div class="nv-package">
+<a class="nv-logo" href="${p.path}" tabindex="-1" aria-hidden="true"><img src="${p.logo}" alt=""></a>
+<div>
+${p.install ? `<div class="nv-lang">${p.language}</div>` : ""}
+<h3 class="no-anchor"><a href="${p.path}">${p.title}</a></h3>
+<p>${p.description}</p>
+${p.install ? `<p><code>${p.install}</code></p>` : ""}
+<div class="nv-meta"><a href="https://github.com/${p.repo}">GitHub</a>${p.registry ? badge(p) : ""}</div>
+</div>
+</div>`; %>
+<h2 id="start-here">Start here</h2>
+<div class="nv-packages nv-first"><% for (const p of items.filter((i) => i.install)) { %><%= card(p) %><% } %></div>
+<h2 id="more-for-r">More for R</h2>
+<div class="nv-packages"><% for (const p of items.filter((i) => !i.install)) { %><%= card(p) %><% } %></div>
+```
