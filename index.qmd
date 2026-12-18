@@ -39,7 +39,8 @@ date, and gives you packages to use it in R, Python and Julia. All of it is free
 <span style="--i: 2"><img src="images/nflplotR.png" alt=""></span>
 <span style="--i: 3"><img src="images/nflseedR.png" alt=""></span>
 <span style="--i: 4"><img src="images/nfl4th.png" alt=""></span>
-<span style="--i: 5"><img src="images/NFLData.png" alt=""></span>
+<span style="--i: 5"><img src="images/nflreadpy.svg" alt=""></span>
+<span style="--i: 6"><img src="images/NFLData.png" alt=""></span>
 </div>
 <img src="images/football.svg" alt="" aria-hidden="true">
 <button type="button" class="nv-pause" aria-pressed="false" aria-label="Pause the animation"><i class="bi bi-pause-fill"></i></button>
