@@ -1,5 +1,10 @@
 ---
 pagetitle: "nflverse: open data and tools for NFL analytics"
+description-meta: &about "NFL data from play-by-play to contracts, kept up to date, and packages to use it in R, Python and Julia. Free and open."
+open-graph:
+  description: *about
+twitter-card:
+  description: *about
 page-layout: custom
 listing:
   id: latest
