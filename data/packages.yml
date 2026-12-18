@@ -48,7 +48,7 @@
   language: Python
   registry: pypi
   path: https://nflreadpy.nflverse.com
-  logo: images/nflverse.png
+  logo: images/nflreadpy.svg
   description: Downloads nflverse data as Polars data frames. The Python port of nflreadr.
   repo: nflverse/nflreadpy
 - title: NFLData.jl

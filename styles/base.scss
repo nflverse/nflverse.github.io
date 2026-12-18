@@ -132,7 +132,7 @@ div.sourceCode code a.nv-fn:any-link {
     left: 50%;
     width: 18%;
     margin: -10.4% 0 0 -9%;
-    transform: rotate(calc(var(--i) * 60deg)) translateY(calc(var(--nv-size) * -.375)) rotate(calc(var(--i) * -60deg));
+    transform: rotate(calc(var(--i) * 360deg / 7)) translateY(calc(var(--nv-size) * -.375)) rotate(calc(var(--i) * -360deg / 7));
   }
   span img { display: block; width: 100%; aspect-ratio: 439 / 508; object-fit: contain; filter: drop-shadow(0 0 1px #c5d3f5); animation: nv-turn 80s linear infinite reverse; }
   &.nv-paused .nv-orbit, &.nv-paused span img { animation-play-state: paused; }
