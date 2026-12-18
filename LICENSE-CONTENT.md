@@ -10,6 +10,8 @@ Not covered:
 
 - the nflverse logo and the package logos in `images/`, including the artwork of the
   home page that is made from them: all rights reserved,
+- the fonts in `styles/fonts/`, which are under the SIL Open Font License (texts next
+  to the font files),
 - the code of the website, which is under the [MIT license](LICENSE),
 - the nflverse data, see
   [Licensing](https://github.com/nflverse#licensing).

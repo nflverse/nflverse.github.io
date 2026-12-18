@@ -23,7 +23,7 @@ quarto preview
 | Data page | `data/datasets.yml` (without the update times, see below) |
 | Community projects | `data/projects.yml` |
 | Link to news on another site | `news/elsewhere.yml` |
-| Colors and fonts | `_brand.yml`, `styles/` |
+| Colors and fonts | `_brand.yml`, `styles/` (font files: `styles/fonts.scss`) |
 | Menu and footer | `_quarto.yml` |
 
 ## Update times
@@ -55,4 +55,5 @@ is enough to get a first draft.
 ## License
 
 The texts are under [CC BY 4.0](LICENSE-CONTENT.md), the code is under the
-[MIT license](LICENSE). The logos aren't covered by either.
+[MIT license](LICENSE). The logos and
+fonts aren't covered by either.

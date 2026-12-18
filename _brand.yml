@@ -15,19 +15,7 @@ color:
     blue: "#4d8dff"
     lavender: "#a78bfa"
 typography:
-  fonts:
-    - family: Figtree
-      source: google
-      weight: [400, 500, 600]
-      style: [normal, italic]
-    - family: Kanit
-      source: google
-      weight: [400, 500, 600]
-      style: [normal]
-    - family: Fira Code
-      source: google
-      weight: [400, 500]
-      style: [normal]
+  # The font files are in styles/fonts/, loaded by styles/fonts.scss
   base: Figtree
   headings:
     family: Kanit

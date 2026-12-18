@@ -68,8 +68,10 @@ website:
 format:
   html:
     theme:
-      light: [cosmo, brand, styles/base.scss, styles/light.scss]
-      dark: [darkly, brand, styles/base.scss, styles/dark.scss]
+      light: [cosmo, brand, styles/fonts.scss, styles/base.scss, styles/light.scss]
+      dark: [darkly, brand, styles/fonts.scss, styles/base.scss, styles/dark.scss]
     respect-user-color-scheme: true
+    # No page uses math, and this keeps MathJax from loading from a CDN
+    html-math-method: plain
     toc: false
     code-copy: true
