@@ -1,6 +1,15 @@
 # The community projects on projects.qmd, sorted by name within each group.
 # - group: Stats and rankings, Tools, Games, or Packages and data
 # - author: the name the author wants to be credited with; leave it out if unknown
+- title: Gridiron Geeks
+  group: Stats and rankings
+  path: https://gridirongeeks.io
+  description: Look up players and teams, and build and share your own charts without code.
+- title: The Lore Capsule
+  group: Stats and rankings
+  path: https://lorecapsule.com
+  author: Tyler Pesce
+  description: 25 years of player, team and game stats, and fantasy football analytics.
 - title: NFLGameData.com
   group: Stats and rankings
   path: https://nflgamedata.com
@@ -11,6 +20,16 @@
   path: https://rbsdm.com
   author: Ben Baldwin and Sebastian Carl
   description: Efficiency of teams and quarterbacks, 4th down decisions, team ratings and playoff odds.
+- title: Second Level Analytics
+  group: Stats and rankings
+  path: https://secondlevelanalytics.com
+  author: Jacob Kossler
+  description: Leaderboards with advanced stats and player comparisons.
+- title: Jefe's Handiwork
+  group: Tools
+  path: https://www.jefeshandiwork.com
+  author: Joseph Hefner
+  description: Shiny apps for personnel groupings, trades and game previews, with guides on how to build them.
 - title: What if? NFL Clinching Scenarios
   group: Tools
   path: https://nfl-what-if.mrcaseb.com
@@ -20,3 +39,8 @@
   group: Packages and data
   path: https://www.ffverse.com
   description: R packages for fantasy football.
+- title: nflplotpy
+  group: Packages and data
+  path: https://github.com/jbf302/nflplotpy
+  author: Joel Feinberg
+  description: Team logos and NFL charts in Python, inspired by nflplotR.
