@@ -1,9 +1,15 @@
 # The community projects on projects.qmd, sorted by name within each group.
 # - group: Stats and rankings, Tools, Games, or Packages and data
 # - author: the name the author wants to be credited with; leave it out if unknown
+- title: DIAOS
+  group: Stats and rankings
+  path: https://thediaosdatabase.com
+  author: Joseph Green
+  description: Compares teams across eras with stats adjusted for opponents and context.
 - title: Gridiron Geeks
   group: Stats and rankings
   path: https://gridirongeeks.io
+  author: Jacob Cadiente
   description: Look up players and teams, and build and share your own charts without code.
 - title: The Lore Capsule
   group: Stats and rankings
@@ -44,3 +50,8 @@
   path: https://github.com/jbf302/nflplotpy
   author: Joel Feinberg
   description: Team logos and NFL charts in Python, inspired by nflplotR.
+- title: Off the Upright
+  group: Packages and data
+  path: https://offtheupright.com
+  author: Mathew McKelvey
+  description: Kicks that hit the goalposts since 1974, with an API and an R package.
