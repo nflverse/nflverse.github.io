@@ -44,6 +44,7 @@
 - title: ffverse
   group: Packages and data
   path: https://www.ffverse.com
+  author: Tan Ho and Joe Sydlowski
   description: R packages for fantasy football.
 - title: nflplotpy
   group: Packages and data
