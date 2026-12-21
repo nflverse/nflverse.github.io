@@ -310,13 +310,10 @@ which makes rendered tables much lighter, and gives headshots alt text.
 ## nflreadr
 
 The development version of nflreadr follows the data changes above:
-`load_officials()` and `load_espn_qbr()` return the new data and have complete
-data dictionaries (`dictionary_officials` is new). The data dictionaries
-themselves moved to the new
-[nflverse data dictionary](https://nflverse.github.io/dictionary/). The
-`dictionary_*` data frames are still part of the package.
-
-Downloads are more robust:
+`load_officials()` and `load_espn_qbr()` return the new data, and the data
+dictionaries moved to the new
+[nflverse data dictionary](https://nflverse.github.io/dictionary/). It also makes
+downloads more robust:
 
 - **Retries.** GitHub sometimes answers with an error for a moment, e.g. while a
   file is being replaced. nflreadr now tries a failed download up to 3 times,
@@ -326,55 +323,29 @@ Downloads are more robust:
 - **Errors instead of empty tables, if you want them.** A download that still
   fails returns an empty table with a warning, as before.
   `options(nflreadr.download_failure = "error")` turns this into an error, which
-  is what you want in a pipeline that runs unattended. Failed downloads are also
-  no longer cached, so trying again in the same session works.
+  is what you want in a pipeline that runs unattended.
 - **Hive partitioning.** `nflverse_download(use_hive = TRUE)` now puts every
-  dataset in its own folder and skips files that combine all seasons, so
-  `arrow::open_dataset()` reads each dataset once and without duplicate rows
-  ([nflreadr#343](https://github.com/nflverse/nflreadr/pull/343)). Download to a
-  new or empty folder, because files of the old layout stay in place.
+  dataset in its own folder, so `arrow::open_dataset()` reads it without
+  duplicate rows ([nflreadr#343](https://github.com/nflverse/nflreadr/pull/343)).
+  Download to a new or empty folder.
 
-More loaders respect `file_type` and `options(nflreadr.prefer)` instead of always
-downloading rds files: `load_depth_charts()`
-([nflreadr#341](https://github.com/nflverse/nflreadr/pull/341)),
-`load_schedules()` and `load_trades()`. The last two now also download from
-releases of nflverse-data instead of the nfldata repository, like all other
-loaders ([nflreadr#344](https://github.com/nflverse/nflreadr/pull/344)). The data
-are the same.
+Also new:
 
-`nflreadr::join_coalesce()` joins two data frames and fills missing values of
-shared columns from the other one. It now works with more than one join key,
-which always failed, and with shared columns that are all `NA` in one of the
-data frames ([nflreadr#350](https://github.com/nflverse/nflreadr/pull/350)). If
-you use it, note that:
-
-- keys of incompatible types (e.g. character and integer) are an error instead of
-  being converted,
-- the output is sorted like a data.table (`NA` first, uppercase before
-  lowercase). `sort = FALSE` keeps the row order of x,
-- the argument `incomparables` is gone, because `NA` keys never match, and
-  unknown arguments are an error.
-
-The documentation got some fixes too:
-
-- `load_pfr_advstats()` explains that `summary_level` chooses between two
-  different Pro Football Reference tables, not between two summaries of the
-  same data, and links the table behind every combination of `stat_type` and
-  `summary_level` ([nflreadr#349](https://github.com/nflverse/nflreadr/pull/349)).
-- The codes of `read_thrown` in the FTN charting data are now described with
-  FTN's own key: `"1"` and `"2"` are the first and second read, `"CHK"` a
-  checkdown, `"DES"` a designed read and `"SD"` a scramble drill
-  ([nflreadr#345](https://github.com/nflverse/nflreadr/pull/345)). The previous
-  dictionary had them wrong. In the data, `"0"`, which is how FTN sends a missing
-  value, is now `NA` in `read_thrown`, `starting_hash` and `qb_location`
-  ([nflverse-ftn#14](https://github.com/nflverse/nflverse-ftn/pull/14)).
-- `nflverse_releases()` shows release descriptions correctly again
-  ([nflreadr#338](https://github.com/nflverse/nflreadr/pull/338)).
+- `load_depth_charts()`, `load_schedules()` and `load_trades()` respect
+  `file_type` instead of always downloading rds files
+  ([nflreadr#341](https://github.com/nflverse/nflreadr/pull/341),
+  [nflreadr#344](https://github.com/nflverse/nflreadr/pull/344)).
+- `nflreadr::join_coalesce()` works with more than one join key
+  ([nflreadr#350](https://github.com/nflverse/nflreadr/pull/350)). Keys of
+  different types are now an error, and the output is sorted like a data.table.
+- Clearer documentation of `load_pfr_advstats()`
+  ([nflreadr#349](https://github.com/nflverse/nflreadr/pull/349)) and corrected
+  `read_thrown` codes of the FTN charting data
+  ([nflreadr#345](https://github.com/nflverse/nflreadr/pull/345)).
 
 Behind the scenes, the test suite runs in about 22 seconds instead of 3 minutes
-and checks more than before, including what happens when a download fails
-([nflreadr#337](https://github.com/nflverse/nflreadr/pull/337),
-[nflreadr#340](https://github.com/nflverse/nflreadr/pull/340)). Install the
+and checks more than before
+([nflreadr#337](https://github.com/nflverse/nflreadr/pull/337)). Install the
 development version with
 
 ```r
