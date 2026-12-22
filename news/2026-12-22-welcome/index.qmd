@@ -68,7 +68,7 @@ You can follow the news with the [RSS feed](../index.xml).
 report problems, and how to contribute.
 
 [Projects](../../projects.qmd) is a list of websites, apps, games and packages that
-people built with nflverse data. It starts with 11 projects. If you built something,
+people built with nflverse data. It starts with 13 projects. If you built something,
 [submit it](https://github.com/nflverse/nflverse.github.io/issues/new?template=project.yml)
 with a short form on GitHub, or tell us on
 [Discord](https://discord.com/invite/5Er2FBnnQa). The page says what we list.
