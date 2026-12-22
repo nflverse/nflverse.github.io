@@ -41,6 +41,16 @@
   path: https://nfl-what-if.mrcaseb.com
   author: Sebastian Carl
   description: Pick the remaining games and see who clinches or is eliminated.
+- title: xo.football
+  group: Tools
+  path: https://xo.football
+  author: Trashman
+  description: Build your own tables from play-by-play, projections and betting markets.
+- title: 4th & Odds
+  group: Games
+  path: https://4thandodds.com
+  author: 4th & Odds
+  description: "Daily game: guess the win probability in five real situations."
 - title: ffverse
   group: Packages and data
   path: https://www.ffverse.com

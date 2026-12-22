@@ -1,0 +1,93 @@
+---
+title: "Welcome to nflverse.com"
+description: |
+  The nflverse has a home of its own: one site with all packages, all data and
+  when it updates, news, and the community. Here is what you find where.
+author:
+  - name: Sebastian Carl
+    url: https://mrcaseb.com
+date: 2026-12-22
+image: preview.png
+image-alt: "The nflverse card: Open data and tools for NFL analytics in R, Python and Julia, with the package logos orbiting a football."
+# Shared links show the site's own card, which has the right size for them
+open-graph:
+  image: ../../images/social-preview.png
+twitter-card:
+  image: ../../images/social-preview.png
+---
+
+For years, nflverse.com only sent you to our GitHub organization. Everything else
+was spread out: the docs of each package, the release pages of nflverse-data, the
+dictionaries inside nflreadr, Discord, and news that ended up on Open Source
+Football. If you were new, you had to know where to look.
+
+Now nflverse.com is a real website, and the place to start. It doesn't replace the
+package sites. It connects them, and adds a few things that had no home before.
+
+## Packages
+
+The [Packages](../../packages.qmd) page lists all eight packages in R, Python and
+Julia, with what each one is for. The short answer is on top: most people only need
+nflreadr or nflreadpy, which load the finished data. The documentation of each
+package stays on its own site, and an "nflverse" link in their menus brings you back
+here.
+
+## Data
+
+The [Data](../../data.qmd) page is new, and the one we are happiest with. It lists
+all 24 datasets in one table, and for each one
+
+- the seasons it covers,
+- the function that loads it, with links to its help in R, Python and Julia,
+- the tables of the [data dictionary](https://nflverse.github.io/dictionary/) that
+  describe its columns,
+- when it updates, in your time zone, and a link to its state on the
+  [status page](https://status.nflverse.com).
+
+The update times aren't typed in by hand: the site reads them from the schedule that
+really runs our data workflows, and is rebuilt every day. You can filter the table,
+or show only one group such as games and plays.
+
+The licenses of the data are on that page too, under
+[Licensing](../../data.qmd#licensing).
+
+## News
+
+nflverse news finally has its own place. Until now, news that spanned several
+packages had nowhere to go, so our [round-up of late 2026](../2026-12-11-nflverse-news/)
+was first published on Open Source Football. It lives here now, and that is where
+we will keep it up to date.
+
+[News](../../news/index.qmd) is for releases and changes that you should know about.
+Football analyses still belong on [Open Source Football](https://opensourcefootball.com).
+You can follow the news with the [RSS feed](../index.xml).
+
+## Community
+
+[Help and contributing](../../community.qmd) says where to ask questions, where to
+report problems, and how to contribute.
+
+[Projects](../../projects.qmd) is a list of websites, apps, games and packages that
+people built with nflverse data. It starts with 13 projects. If you built something,
+[submit it](https://github.com/nflverse/nflverse.github.io/issues/new?template=project.yml)
+with a short form on GitHub, or tell us on
+[Discord](https://discord.com/invite/5Er2FBnnQa). The page says what we list.
+
+## Citation
+
+The [Citation](../../citation.qmd) page says who is behind the nflverse and how to
+cite it, as a whole or one package at a time.
+
+## Under the hood
+
+The site is built with [Quarto](https://quarto.org) and hosted on GitHub Pages. The
+code is in [nflverse/nflverse.github.io](https://github.com/nflverse/nflverse.github.io),
+under the MIT license, and the texts are under CC BY 4.0. Functions in code, like
+`nflreadr::load_pbp()`, link to their help pages by themselves.
+
+The status page and the data dictionary got the same look, and the same menu, so
+you can move between them without noticing that they are separate sites. The site
+follows the light or dark mode of your system.
+
+If something is broken or missing, tell us on Discord or open an issue in the
+[repository](https://github.com/nflverse/nflverse.github.io/issues).
