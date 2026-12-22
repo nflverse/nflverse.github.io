@@ -10,15 +10,16 @@ author:
   - name: Ben Baldwin
     url: https://github.com/guga31bb
 date: 2026-12-14
-date-modified: 2026-12-21
+date-modified: 2026-12-22
 image: commits-light.svg
 open-graph:
   image: commits.png
 ---
 
 ::: {.callout-note}
-Updated on 2026-12-21 with [Next Gen Stats and ESPN QBR](#next-gen-stats-and-espn-qbr)
-and [nflreadr](#nflreadr).
+Updated on 2026-12-16 with [Next Gen Stats and ESPN QBR](#next-gen-stats-and-espn-qbr).
+On 2026-12-22, the nflreadr section moved to
+[its own post](../2026-12-22-nflreadr-nflreadpy/), which also covers nflreadpy.
 :::
 
 The nflverse finally has a place for news that spans several packages, and this is
@@ -307,50 +308,10 @@ nflplotR 1.7.1 and 1.7.2 are already on CRAN, with updates for S7 1.0 and smalle
 player headshots. The development version embeds smaller team logos in gt tables,
 which makes rendered tables much lighter, and gives headshots alt text.
 
-## nflreadr
+## nflreadr and nflreadpy {#nflreadr}
 
-The development version of nflreadr follows the data changes above:
-`load_officials()` and `load_espn_qbr()` return the new data, and the data
-dictionaries moved to the new
-[nflverse data dictionary](https://nflverse.github.io/dictionary/). It also makes
-downloads more robust:
-
-- **Retries.** GitHub sometimes answers with an error for a moment, e.g. while a
-  file is being replaced. nflreadr now tries a failed download up to 3 times,
-  with increasing waits in between
-  ([nflreadr#342](https://github.com/nflverse/nflreadr/pull/342)). Set
-  `options(nflreadr.retry_max_tries)` to change the number of tries.
-- **Errors instead of empty tables, if you want them.** A download that still
-  fails returns an empty table with a warning, as before.
-  `options(nflreadr.download_failure = "error")` turns this into an error, which
-  is what you want in a pipeline that runs unattended.
-- **Hive partitioning.** `nflverse_download(use_hive = TRUE)` now puts every
-  dataset in its own folder, so `arrow::open_dataset()` reads it without
-  duplicate rows ([nflreadr#343](https://github.com/nflverse/nflreadr/pull/343)).
-  Download to a new or empty folder.
-
-Also new:
-
-- `load_depth_charts()`, `load_schedules()` and `load_trades()` respect
-  `file_type` instead of always downloading rds files
-  ([nflreadr#341](https://github.com/nflverse/nflreadr/pull/341),
-  [nflreadr#344](https://github.com/nflverse/nflreadr/pull/344)).
-- `nflreadr::join_coalesce()` works with more than one join key
-  ([nflreadr#350](https://github.com/nflverse/nflreadr/pull/350)). Keys of
-  different types are now an error, and the output is sorted like a data.table.
-- Clearer documentation of `load_pfr_advstats()`
-  ([nflreadr#349](https://github.com/nflverse/nflreadr/pull/349)) and corrected
-  `read_thrown` codes of the FTN charting data
-  ([nflreadr#345](https://github.com/nflverse/nflreadr/pull/345)).
-
-Behind the scenes, the test suite runs in about 22 seconds instead of 3 minutes
-and checks more than before
-([nflreadr#337](https://github.com/nflverse/nflreadr/pull/337)). Install the
-development version with
-
-```r
-install.packages("nflreadr", repos = c("https://nflverse.r-universe.dev", getOption("repos")))
-```
+The packages that load all these data got many updates, too. They have
+[their own post](../2026-12-22-nflreadr-nflreadpy/).
 
 ## Who has clinched?
 
@@ -466,8 +427,8 @@ experience:
   [nflfastR repository](https://github.com/nflverse/nflfastR/issues).
 
 Many of these changes started with an issue. In these two months, our work fixed
-40 issues reported by 29 people (and 7 bugs we had reported
+37 issues reported by 27 people (and 5 bugs we had reported
 ourselves), among them [nflfastR#48](https://github.com/nflverse/nflfastR/issues/48) from 2020, which asked
 for two point tries valued by where they start. Thank you to everyone who
-reported an issue, contributed or helped with this work: [\@ahmed-cheema](https://github.com/ahmed-cheema), [\@aidanvyas](https://github.com/aidanvyas), [\@ak47twq](https://github.com/ak47twq), [\@alecglen](https://github.com/alecglen), [\@andydarknessb](https://github.com/andydarknessb), [\@BlaineCowen](https://github.com/BlaineCowen), [\@ChadPapineau](https://github.com/ChadPapineau), [\@DaSkunk](https://github.com/DaSkunk), [\@gacolitti](https://github.com/gacolitti), [\@heygrady](https://github.com/heygrady), [\@ian-weaver](https://github.com/ian-weaver), [\@IMLOwl](https://github.com/IMLOwl), [\@jdpretorius123](https://github.com/jdpretorius123), [\@JimHewitt](https://github.com/JimHewitt), [\@JoeMarino2021](https://github.com/JoeMarino2021), [\@johnpholden](https://github.com/johnpholden), [\@Josh-TX](https://github.com/Josh-TX), [\@kbannon77](https://github.com/kbannon77), [\@kcTodd](https://github.com/kcTodd), [\@marvin3FF](https://github.com/marvin3FF), [\@naymikm](https://github.com/naymikm), [\@pmanaseri](https://github.com/pmanaseri), [\@RAMitchell](https://github.com/RAMitchell), [\@rthomason](https://github.com/rthomason), [\@smartprophq](https://github.com/smartprophq), [\@supyo29](https://github.com/supyo29), [\@t-kalinowski](https://github.com/t-kalinowski), [\@tanho63](https://github.com/tanho63), [\@TheMathNinja](https://github.com/TheMathNinja), [\@TwoZcoops](https://github.com/TwoZcoops), and [\@yiannimercer](https://github.com/yiannimercer). Questions and feedback are
+reported an issue, contributed or helped with this work: [\@ahmed-cheema](https://github.com/ahmed-cheema), [\@aidanvyas](https://github.com/aidanvyas), [\@ak47twq](https://github.com/ak47twq), [\@alecglen](https://github.com/alecglen), [\@andydarknessb](https://github.com/andydarknessb), [\@BlaineCowen](https://github.com/BlaineCowen), [\@ChadPapineau](https://github.com/ChadPapineau), [\@DaSkunk](https://github.com/DaSkunk), [\@gacolitti](https://github.com/gacolitti), [\@heygrady](https://github.com/heygrady), [\@ian-weaver](https://github.com/ian-weaver), [\@IMLOwl](https://github.com/IMLOwl), [\@jdpretorius123](https://github.com/jdpretorius123), [\@JimHewitt](https://github.com/JimHewitt), [\@JoeMarino2021](https://github.com/JoeMarino2021), [\@johnpholden](https://github.com/johnpholden), [\@Josh-TX](https://github.com/Josh-TX), [\@kbannon77](https://github.com/kbannon77), [\@kcTodd](https://github.com/kcTodd), [\@marvin3FF](https://github.com/marvin3FF), [\@naymikm](https://github.com/naymikm), [\@pmanaseri](https://github.com/pmanaseri), [\@RAMitchell](https://github.com/RAMitchell), [\@rthomason](https://github.com/rthomason), [\@smartprophq](https://github.com/smartprophq), [\@t-kalinowski](https://github.com/t-kalinowski), [\@tanho63](https://github.com/tanho63), [\@TheMathNinja](https://github.com/TheMathNinja), [\@TwoZcoops](https://github.com/TwoZcoops), and [\@yiannimercer](https://github.com/yiannimercer). Questions and feedback are
 welcome on [Discord](https://discord.com/invite/5Er2FBnnQa).
