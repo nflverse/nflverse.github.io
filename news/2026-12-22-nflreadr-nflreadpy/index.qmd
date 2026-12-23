@@ -1,8 +1,8 @@
 ---
 title: "What's new in nflreadr and nflreadpy"
 description: |
-  nflreadpy 0.2.0 has almost everything that nflreadr has. nflreadr retries failed
-  downloads, and both packages load the new officials and QBR data.
+  nflreadpy 0.2.0 has almost everything that nflreadr has. Both packages retry failed
+  downloads, and load the new officials and QBR data.
 author:
   - name: Sebastian Carl
     url: https://mrcaseb.com
@@ -24,7 +24,14 @@ nflreadpy 0.2.0 is on PyPI:
 pip install --upgrade nflreadpy
 ```
 
-The changes to nflreadr are in the development version:
+The changes in [New in both packages](#new-in-both-packages) came after that release.
+For nflreadpy, they are in the development version:
+
+```bash
+pip install nflreadpy@git+https://github.com/nflverse/nflreadpy
+```
+
+All changes to nflreadr are in its development version:
 
 ```r
 install.packages("nflreadr", repos = c("https://nflverse.r-universe.dev", getOption("repos")))
@@ -69,6 +76,53 @@ install.packages("nflreadr", repos = c("https://nflverse.r-universe.dev", getOpt
 - `nflreadr::join_coalesce()` no longer joins keys of different types, sorts its
   output like a data.table, and has no argument `incomparables`
   ([nflreadr#350](https://github.com/nflverse/nflreadr/pull/350)).
+
+## New in both packages
+
+### More robust downloads
+
+GitHub sometimes answers with an error for a moment, e.g. while a file is being
+replaced. Both packages now try a failed download up to 3 times, with increasing waits
+in between ([nflreadr#342](https://github.com/nflverse/nflreadr/pull/342),
+[nflreadpy#106](https://github.com/nflverse/nflreadpy/pull/106)). You can change the
+number of tries:
+
+```r
+options(nflreadr.retry_max_tries = 5)
+```
+
+```python
+from nflreadpy.config import update_config
+
+update_config(retry_max_tries=5)
+```
+
+A download that still fails raises a `ConnectionError` in nflreadpy. nflreadr returns an
+empty table with a warning, as before. In a script that runs unattended, you probably
+want an error instead:
+
+```r
+options(nflreadr.download_failure = "error")
+```
+
+nflreadr no longer caches failed downloads, so trying again in the same session works.
+
+### Cleaner player names
+
+`nflreadr::clean_player_names()` and `nfl.clean_player_names()` now also remove "Jr" and
+"Sr" without a period, and curly apostrophes
+([nflreadr#352](https://github.com/nflverse/nflreadr/pull/352),
+[nflreadpy#104](https://github.com/nflverse/nflreadpy/pull/104)). They also convert
+"Elerson G. Smith" to "Elerson Smith"
+([nflreadr#353](https://github.com/nflverse/nflreadr/pull/353),
+[nflreadpy#105](https://github.com/nflverse/nflreadpy/pull/105)):
+
+```r
+nflreadr::clean_player_names(c("Odell Beckham Jr", "Le’Veon Bell", "Elerson G. Smith"))
+#> [1] "Odell Beckham" "LeVeon Bell"   "Elerson Smith"
+```
+
+If you saved cleaned names, clean them again before you join them with new ones.
 
 ## New in nflreadpy
 
@@ -142,30 +196,13 @@ nflreadr logo, with a Python prompt in the cloud
 - nflreadpy has no `file_type` argument. It always picks the format itself.
 - `nflverse_download()`, `nflverse_releases()`, `join_coalesce()` and the
   `*_from_url()` functions are only in nflreadr, and we don't plan to port them.
-- nflreadpy doesn't retry failed downloads, it raises a `ConnectionError`.
+- If a download fails, nflreadpy always raises an error. nflreadr returns an empty table
+  with a warning, unless you set the option [above](#more-robust-downloads).
 
 The [feature comparison](https://github.com/nflverse/nflreadpy/issues/2) has the
 full list.
 
 ## New in nflreadr
-
-### More robust downloads
-
-GitHub sometimes answers with an error for a moment, e.g. while a file is being
-replaced. nflreadr now tries a failed download up to 3 times, with increasing waits
-in between ([nflreadr#342](https://github.com/nflverse/nflreadr/pull/342)).
-
-A download that still fails returns an empty table with a warning, as before. In a
-script that runs unattended, you probably want an error instead:
-
-```r
-options(nflreadr.download_failure = "error")
-
-# optional: change the number of tries
-options(nflreadr.retry_max_tries = 5)
-```
-
-Failed downloads are no longer cached, so trying again in the same session works.
 
 ### Up-to-date trades
 
