@@ -51,16 +51,17 @@ or show only one group such as games and plays.
 The licenses of the data are on that page too, under
 [Licensing](../../data.qmd#licensing).
 
-## News
+## Dictionary
 
-nflverse news finally has its own place. Until now, news that spanned several
-packages had nowhere to go, so our [round-up of late 2026](../2026-12-11-nflverse-news/)
-was first published on Open Source Football. It lives here now, and that is where
-we will keep it up to date.
+The [data dictionary](https://nflverse.github.io/dictionary/) describes the columns of
+the tables. It used to be part of the nflreadr docs, and now it has a site of its own.
 
-[News](../../news/index.qmd) is for releases and changes that you should know about.
-Football analyses still belong on [Open Source Football](https://opensourcefootball.com).
-You can follow the news with the [RSS feed](../index.xml).
+## Authors and citation
+
+The [Authors](../../authors.qmd) page says who is behind the nflverse and how to
+cite it, as a whole or one package at a time. It also links to our
+[governance document](https://github.com/nflverse/nflverse-org/blob/main/GOVERNANCE.md),
+which describes how the project is run.
 
 ## Community
 
@@ -73,10 +74,16 @@ people built with nflverse data. It starts with 13 projects. If you built someth
 with a short form on GitHub, or tell us on
 [Discord](https://discord.com/invite/5Er2FBnnQa). The page says what we list.
 
-## Citation
+## News
 
-The [Citation](../../citation.qmd) page says who is behind the nflverse and how to
-cite it, as a whole or one package at a time.
+nflverse news finally has its own place. Until now, news that spanned several
+packages had nowhere to go, so our [round-up of late 2026](../2026-12-11-nflverse-news/)
+was first published on Open Source Football. It lives here now, and that is where
+we will keep it up to date.
+
+[News](../../news/index.qmd) is for releases and changes that you should know about.
+Football analyses still belong on [Open Source Football](https://opensourcefootball.com).
+You can follow the news with the [RSS feed](../index.xml).
 
 ## Under the hood
 

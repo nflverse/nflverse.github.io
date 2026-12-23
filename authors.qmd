@@ -1,5 +1,5 @@
 ---
-title: Citation
+title: Authors and citation
 description: Who is behind the nflverse, and how to cite it.
 page-layout: full
 body-classes: nv-text
@@ -7,7 +7,7 @@ body-classes: nv-text
 
 ## Authors
 
-The nflverse is written and maintained by
+The nflverse was created by
 
 - [Sebastian Carl](https://mrcaseb.com)
 - [Ben Baldwin](https://bsky.app/profile/rbsdm.com)
@@ -15,7 +15,9 @@ The nflverse is written and maintained by
 - [Tan Ho](https://tanho.ca)
 - [John Edwards](https://johnbedwards.io)
 
-with the help of many contributors to the [packages](packages.qmd).
+with the help of many contributors to the [packages](packages.qmd). The
+[governance document](https://github.com/nflverse/nflverse-org/blob/main/GOVERNANCE.md)
+describes how the project is run.
 
 ## Cite the nflverse
 

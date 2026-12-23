@@ -24,7 +24,8 @@ Discord.
 Fixes to code and documentation are welcome. For bigger changes, open an issue
 first. The [contributing guide](https://github.com/nflverse/.github/blob/main/.github/CONTRIBUTING.md)
 has the details, and our [code of conduct](https://github.com/nflverse/.github/blob/main/.github/CODE_OF_CONDUCT.md)
-applies everywhere in the nflverse.
+applies everywhere in the nflverse. How decisions are made is written down in the
+[governance document](https://github.com/nflverse/nflverse-org/blob/main/GOVERNANCE.md).
 
 ## Share your work
 

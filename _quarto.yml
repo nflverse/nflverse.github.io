@@ -35,16 +35,18 @@ website:
         href: packages.qmd
       - text: Data
         href: data.qmd
-      - text: News
-        href: news/index.qmd
+      - text: Dictionary
+        href: https://nflverse.github.io/dictionary/
+      - text: Authors
+        href: authors.qmd
       - text: Community
         menu:
           - text: Help and contributing
             href: community.qmd
           - text: Projects
             href: projects.qmd
-      - text: Citation
-        href: citation.qmd
+      - text: News
+        href: news/index.qmd
       - text: Status
         href: https://status.nflverse.com
     right:
@@ -58,7 +60,7 @@ website:
         href: news/index.xml
         aria-label: RSS feed of the news
   page-footer:
-    left: "Site content [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Licensing of the data](/data.qmd#licensing) · Not affiliated with the NFL"
+    left: "Site content [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Licensing of the data](/data.qmd#licensing) · [Governance](https://github.com/nflverse/nflverse-org/blob/main/GOVERNANCE.md) · Not affiliated with the NFL"
     right:
       - text: Open Source Football
         href: https://opensourcefootball.com
