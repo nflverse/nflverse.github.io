@@ -23,8 +23,9 @@ listing:
 <div class="nv-headline" role="heading" aria-level="1">Open data and tools for NFL analytics</div>
 ```
 
-The nflverse collects NFL data, from play-by-play to contracts, keeps it up to
-date, and gives you packages to use it in R, Python and Julia. All of it is free.
+The nflverse is an open data project that collects NFL data, keeps it up to date,
+and maintains packages to help you work with it in R, Python and Julia. It spans
+play-by-play, player and team stats, rosters, contracts and more.
 
 [See the data](data.qmd){.btn .nv-btn} [Browse the packages](packages.qmd){.btn .nv-btn-quiet}
 ::::
@@ -65,9 +66,9 @@ date, and gives you packages to use it in R, Python and Julia. All of it is free
 
 Install the package for your language and load some data.
 
-Using something else? Most files are also on the
-[nflverse-data releases](https://github.com/nflverse/nflverse-data/releases), in
-formats such as CSV and Parquet.
+Using something else? Most files are also on GitHub, in the
+[nflverse-data releases](https://github.com/nflverse/nflverse-data/releases). They
+come in formats like CSV and Parquet, and you can read them directly from their URLs.
 :::
 
 ::: {.panel-tabset group="language"}
