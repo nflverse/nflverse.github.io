@@ -39,7 +39,7 @@ all 24 datasets in one table, and for each one
 
 - the seasons it covers,
 - the function that loads it, with links to its help in R, Python and Julia,
-- the tables of the [data dictionary](https://nflverse.github.io/dictionary/) that
+- the tables of the [data dictionary](https://nflverse.com/dictionary/) that
   describe its columns,
 - when it updates, in your time zone, and a link to its state on the
   [status page](https://status.nflverse.com).
@@ -53,7 +53,7 @@ The licenses of the data are on that page too, under
 
 ## Dictionary
 
-The [data dictionary](https://nflverse.github.io/dictionary/) describes the columns of
+The [data dictionary](https://nflverse.com/dictionary/) describes the columns of
 the tables. It used to be part of the nflreadr docs, and now it has a site of its own.
 
 ## Authors and citation

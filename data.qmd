@@ -15,7 +15,7 @@ include-after-body:
 The load functions have the same names in [nflreadr](https://nflreadr.nflverse.com)
 (R), [nflreadpy](https://nflreadpy.nflverse.com) (Python) and
 [NFLData.jl](https://julia.nflverse.com/stable/) (Julia). The
-[data dictionary](https://nflverse.github.io/dictionary/) describes the columns,
+[data dictionary](https://nflverse.com/dictionary/) describes the columns,
 and the [status page](https://status.nflverse.com) shows whether the last update
 worked. The next update is shown in your time zone, the schedules are in New York
 time. An update only brings new data when the source has some.
