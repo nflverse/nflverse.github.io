@@ -18,8 +18,7 @@ shortcodes:
 website:
   title: nflverse
   description: Open data and tools for NFL analytics in R, Python and Julia.
-  # https://nflverse.com once the domain points here
-  site-url: https://nflverse.github.io
+  site-url: https://nflverse.com
   favicon: images/favicon.png
   open-graph:
     image: images/social-preview.png
@@ -36,7 +35,7 @@ website:
       - text: Data
         href: data.qmd
       - text: Dictionary
-        href: https://nflverse.github.io/dictionary/
+        href: https://nflverse.com/dictionary/
       - text: Authors
         href: authors.qmd
       - text: Community
