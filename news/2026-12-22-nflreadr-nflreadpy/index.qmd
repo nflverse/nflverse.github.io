@@ -2,7 +2,7 @@
 title: "What's new in nflreadr and nflreadpy"
 description: |
   nflreadpy 0.2.0 has almost everything that nflreadr has. Both packages retry failed
-  downloads, and load the new officials and QBR data.
+  downloads, and load player transactions and the new officials and QBR data.
 author:
   - name: Sebastian Carl
     url: https://mrcaseb.com
@@ -15,8 +15,8 @@ draft: true
 
 nflreadr and nflreadpy load the nflverse data in R and Python. nflreadpy started in
 2025 as a port of nflreadr, and some functions were still missing. Version 0.2.0
-closes most of that gap: it has every `load_*()` function of nflreadr (except one
-that is deprecated), with the same default seasons.
+closes most of that gap: it has every `load_*()` function that nflreadr had at the
+time (except one that is deprecated), with the same default seasons.
 
 nflreadpy 0.2.0 is on PyPI:
 
@@ -78,6 +78,39 @@ install.packages("nflreadr", repos = c("https://nflverse.r-universe.dev", getOpt
   ([nflreadr#350](https://github.com/nflverse/nflreadr/pull/350)).
 
 ## New in both packages
+
+### Player transactions
+
+`nflreadr::load_transactions()` and `nfl.load_transactions()` load player transactions
+since 1990: signings, trades, waivers, moves to a reserve list, terminations and others
+([nflreadr#355](https://github.com/nflverse/nflreadr/pull/355),
+[nflreadpy#109](https://github.com/nflverse/nflreadpy/pull/109)). These are more than
+200,000 transactions, and the data are updated daily.
+
+```r
+library(dplyr)
+
+nflreadr::load_transactions(2025) |>
+  filter(full_name == "Micah Parsons") |>
+  select(date, description, from_team, to_team)
+#>   date       description     from_team to_team
+#> 1 2025-08-29 Traded          DAL       GB
+#> 2 2025-12-17 Reserve/Injured GB        GB
+```
+
+Before you use the data:
+
+- A season is the league year, which starts in March. Transactions in January and
+  February usually belong to the previous season.
+- A release is often two rows: first the player is waived, then he clears waivers or
+  another team claims him.
+- The source has gaps. Reserve/future deals, activations from a reserve list, releases
+  from the practice squad and the non-football injury and illness lists are missing. So
+  you can't use the data to rebuild a team's roster on a given day.
+- For the draft picks in a trade, use `load_trades()`.
+
+The [data dictionary](https://nflverse.com/dictionary/#transactions) explains all columns
+and transaction codes.
 
 ### More robust downloads
 
