@@ -158,7 +158,16 @@
   workflow: nflverse-qbr/update_qbr.yaml
   status: "espn_data"
   dictionary: [espn_qbr]
-  missing: python
+- title: Transactions
+  group: Transactions
+  path: https://nflreadr.nflverse.com/reference/load_transactions.html
+  fn: load_transactions
+  description: "Signings, trades, waivers, reserve list moves and other player transactions."
+  seasons: "1990+"
+  workflow: nflverse-rosters/update_data.yaml
+  status: "transactions"
+  dictionary: [transactions]
+  missing: julia
 - title: Draft picks
   group: Transactions
   path: https://nflreadr.nflverse.com/reference/load_draft_picks.html
