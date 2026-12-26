@@ -1,0 +1,286 @@
+---
+title: "What's new in nflreadr and nflreadpy"
+description: |
+  nflreadpy 0.2.0 has almost everything that nflreadr has. Both packages retry failed
+  downloads, and load player transactions and the new officials and QBR data.
+author:
+  - name: Sebastian Carl
+    url: https://mrcaseb.com
+date: 2026-12-22
+image: preview.png
+image-alt: "The hexagon logos of nflreadr and nflreadpy side by side. Both show a cloud, a download arrow and a football."
+# Remove this line to publish the post
+draft: true
+---
+
+nflreadr and nflreadpy load the nflverse data in R and Python. nflreadpy started in
+2025 as a port of nflreadr, and some functions were still missing. Version 0.2.0
+closes most of that gap: it has every `load_*()` function that nflreadr had at the
+time (except one that is deprecated), with the same default seasons.
+
+nflreadpy 0.2.0 is on PyPI:
+
+```bash
+pip install --upgrade nflreadpy
+```
+
+The changes in [New in both packages](#new-in-both-packages) came after that release.
+For nflreadpy, they are in the development version:
+
+```bash
+pip install nflreadpy@git+https://github.com/nflverse/nflreadpy
+```
+
+All changes to nflreadr are in its development version:
+
+```r
+install.packages("nflreadr", repos = c("https://nflverse.r-universe.dev", getOption("repos")))
+```
+
+## Check your code
+
+### In both packages
+
+- `load_officials()` returns new data, because the old source is gone. It starts in
+  2001 instead of 2015. `game_id` is now the nflverse game ID, `game_key` is gone,
+  and `official_id` is new. The data changed for everyone, whatever version you use,
+  but only the new versions let you select seasons before 2015.
+
+### nflreadpy
+
+- `nfl.load_teams()` returns only the 32 current teams. Use
+  `nfl.load_teams(current=False)` to also get old and alternate abbreviations
+  ([nflreadpy#63](https://github.com/nflverse/nflreadpy/pull/63)).
+- `nfl.load_nextgen_stats()` loads all seasons since 2016. Use
+  `nfl.load_nextgen_stats(seasons=None)` to get only the current season
+  ([nflreadpy#92](https://github.com/nflverse/nflreadpy/pull/92)).
+- nflreadpy needs Polars 1.0.0 or newer
+  ([nflreadpy#89](https://github.com/nflverse/nflreadpy/pull/89)).
+- Settings are no longer read from a `.env` file in the working directory. Use
+  environment variables or `nflreadpy.config.update_config()`
+  ([nflreadpy#83](https://github.com/nflverse/nflreadpy/pull/83)).
+- `nfl.clear_cache()` lost its argument `pattern`, which never worked
+  ([nflreadpy#90](https://github.com/nflverse/nflreadpy/pull/90)).
+- If you use the filesystem cache, your data are downloaded once more. Run
+  `nfl.clear_cache()` to remove the old files.
+
+### nflreadr
+
+- In `nflreadr::load_espn_qbr()`, the team is now the one the quarterback played for
+  in that game, not ESPN's current team of the player. The weekly data include
+  quarterbacks who didn't qualify
+  ([nflreadr#331](https://github.com/nflverse/nflreadr/pull/331)). These data changed
+  for nflreadr 1.5.1, too.
+- `nflverse_download(use_hive = TRUE)` creates different folders, see
+  [below](#other-changes).
+- `nflreadr::join_coalesce()` no longer joins keys of different types, sorts its
+  output like a data.table, and has no argument `incomparables`
+  ([nflreadr#350](https://github.com/nflverse/nflreadr/pull/350)).
+
+## New in both packages
+
+### Player transactions
+
+`nflreadr::load_transactions()` and `nfl.load_transactions()` load player transactions
+since 1990: signings, trades, waivers, moves to a reserve list, terminations and others
+([nflreadr#355](https://github.com/nflverse/nflreadr/pull/355),
+[nflreadpy#109](https://github.com/nflverse/nflreadpy/pull/109)). These are more than
+200,000 transactions, and the data are updated daily.
+
+```r
+library(dplyr)
+
+nflreadr::load_transactions(2025) |>
+  filter(full_name == "Micah Parsons") |>
+  select(date, description, from_team, to_team)
+#>   date       description     from_team to_team
+#> 1 2025-08-29 Traded          DAL       GB
+#> 2 2025-12-17 Reserve/Injured GB        GB
+```
+
+Before you use the data:
+
+- A season is the league year, which starts in March. Transactions in January and
+  February usually belong to the previous season.
+- A release is often two rows: first the player is waived, then he clears waivers or
+  another team claims him.
+- The source has gaps. Reserve/future deals, activations from a reserve list, releases
+  from the practice squad and the non-football injury and illness lists are missing. So
+  you can't use the data to rebuild a team's roster on a given day.
+- For the draft picks in a trade, use `load_trades()`.
+
+The [data dictionary](https://nflverse.com/dictionary/#transactions) explains all columns
+and transaction codes.
+
+### More robust downloads
+
+GitHub sometimes answers with an error for a moment, e.g. while a file is being
+replaced. Both packages now try a failed download up to 3 times, with increasing waits
+in between ([nflreadr#342](https://github.com/nflverse/nflreadr/pull/342),
+[nflreadpy#106](https://github.com/nflverse/nflreadpy/pull/106)). You can change the
+number of tries:
+
+```r
+options(nflreadr.retry_max_tries = 5)
+```
+
+```python
+from nflreadpy.config import update_config
+
+update_config(retry_max_tries=5)
+```
+
+A download that still fails raises a `ConnectionError` in nflreadpy. nflreadr returns an
+empty table with a warning, as before. In a script that runs unattended, you probably
+want an error instead:
+
+```r
+options(nflreadr.download_failure = "error")
+```
+
+nflreadr no longer caches failed downloads, so trying again in the same session works.
+
+### Cleaner player names
+
+`nflreadr::clean_player_names()` and `nfl.clean_player_names()` now also remove "Jr" and
+"Sr" without a period, and curly apostrophes
+([nflreadr#352](https://github.com/nflverse/nflreadr/pull/352),
+[nflreadpy#104](https://github.com/nflverse/nflreadpy/pull/104)). They also convert
+"Elerson G. Smith" to "Elerson Smith"
+([nflreadr#353](https://github.com/nflverse/nflreadr/pull/353),
+[nflreadpy#105](https://github.com/nflverse/nflreadpy/pull/105)):
+
+```r
+nflreadr::clean_player_names(c("Odell Beckham Jr", "Le’Veon Bell", "Elerson G. Smith"))
+#> [1] "Odell Beckham" "LeVeon Bell"   "Elerson Smith"
+```
+
+If you saved cleaned names, clean them again before you join them with new ones.
+
+## New in nflreadpy
+
+These functions were only in nflreadr before:
+
+| Function | What it does |
+| --- | --- |
+| `nfl.load_espn_qbr()` | Loads ESPN's Total QBR by season or week ([nflreadpy#93](https://github.com/nflverse/nflreadpy/pull/93)) |
+| `nfl.clean_team_abbrs()` | Standardizes team abbreviations, names and nicknames ([nflreadpy#43](https://github.com/nflverse/nflreadpy/pull/43)) |
+| `nfl.clean_player_names()` | Cleans player names for joins ([nflreadpy#95](https://github.com/nflverse/nflreadpy/pull/95)) |
+| `nfl.clean_homeaway()` | Turns one row per game into one row per team ([nflreadpy#64](https://github.com/nflverse/nflreadpy/pull/64)) |
+| `nfl.nflverse_game_id()` | Builds nflverse game IDs ([nflreadpy#65](https://github.com/nflverse/nflreadpy/pull/65)) |
+
+They return the same as in R:
+
+```python
+import nflreadpy as nfl
+
+nfl.clean_team_abbrs(["AZ", "Los Angeles Chargers", "Bills", "STL"])
+#> ['ARI', 'LAC', 'BUF', 'LA']
+
+nfl.clean_player_names(["Odell Beckham Jr.", "Le'Veon Bell", "Mahomes, Patrick"])
+#> ['Odell Beckham', 'LeVeon Bell', 'Patrick Mahomes']
+
+nfl.nflverse_game_id(2026, 1, "SF", "LA")
+#> '2026_01_SF_LA'
+
+# 285 games become 570 rows, with the columns team and opponent
+games = nfl.load_schedules(2025)
+teams = nfl.clean_homeaway(games, invert=["result", "spread_line"])
+```
+
+`nfl.get_metadata()` tells you what a data frame contains and when the data were
+last updated, which nflreadr shows when it prints data. It needs Polars 1.30 or
+newer ([nflreadpy#67](https://github.com/nflverse/nflreadpy/pull/67)):
+
+```python
+nfl.get_metadata(games)
+#> {'nflverse_timestamp': '2026-12-22 11:06:06 EST', 'nflverse_type': 'games and schedules'}
+```
+
+Two functions have new arguments: `nfl.load_participation(include_pbp=True)` joins the
+play-by-play data ([nflreadpy#94](https://github.com/nflverse/nflreadpy/pull/94)), and
+`nfl.load_trades()` accepts `seasons`
+([nflreadpy#92](https://github.com/nflverse/nflreadpy/pull/92)).
+
+### A logo of its own
+
+nflreadpy has a nice new logo instead of the general nflverse one. It follows the
+nflreadr logo, with a Python prompt in the cloud
+([nflreadpy#73](https://github.com/nflverse/nflreadpy/pull/73)):
+
+![](../../images/nflreadpy.svg){fig-alt="The nflreadpy logo: a dark hexagon with a Python prompt in a cloud, a download arrow and a football." width=180}
+
+### Fixes
+
+- `nfl.get_current_week(use_date=True)` was one week ahead in the 2026 season
+  ([nflreadpy#78](https://github.com/nflverse/nflreadpy/pull/78)).
+- `update_config()` checks and converts its values. Before, a `cache_dir` given as
+  text broke the filesystem cache
+  ([nflreadpy#77](https://github.com/nflverse/nflreadpy/pull/77)).
+- Changing a loaded data frame in place no longer changes the cached data
+  ([nflreadpy#98](https://github.com/nflverse/nflreadpy/pull/98)).
+- Load functions raise a clear error for invalid seasons
+  ([nflreadpy#97](https://github.com/nflverse/nflreadpy/pull/97)).
+- nflreadpy includes its type hints for type checkers, and supports Python 3.14
+  ([nflreadpy#81](https://github.com/nflverse/nflreadpy/pull/81)).
+
+### What is still different
+
+- nflreadpy has no `file_type` argument. It always picks the format itself.
+- `nflverse_download()`, `nflverse_releases()`, `join_coalesce()` and the
+  `*_from_url()` functions are only in nflreadr, and we don't plan to port them.
+- If a download fails, nflreadpy always raises an error. nflreadr returns an empty table
+  with a warning, unless you set the option [above](#more-robust-downloads).
+
+The [feature comparison](https://github.com/nflverse/nflreadpy/issues/2) has the
+full list.
+
+## New in nflreadr
+
+### Up-to-date trades
+
+`nflreadr::load_trades()` and `nflreadr::load_schedules()` now load from the
+nflverse-data releases, like nflreadpy
+([nflreadr#344](https://github.com/nflverse/nflreadr/pull/344)). For trades, this
+matters: the old file ends in August 2025, and nflreadr 1.5.1 on CRAN still loads it.
+
+### Other changes
+
+- The data dictionaries moved to the
+  [nflverse data dictionary](https://nflverse.github.io/dictionary/), for users of
+  all languages. The `dictionary_*` data frames are still in the package.
+- `nflverse_download(use_hive = TRUE)` puts every dataset in its own folder, so
+  `arrow::open_dataset()` reads it without duplicate rows. Download to a new or empty
+  folder ([nflreadr#343](https://github.com/nflverse/nflreadr/pull/343)).
+- `load_depth_charts()`, `load_schedules()` and `load_trades()` respect `file_type`
+  instead of always downloading rds files
+  ([nflreadr#341](https://github.com/nflverse/nflreadr/pull/341),
+  [nflreadr#344](https://github.com/nflverse/nflreadr/pull/344)).
+- `nflreadr::join_coalesce()` works with more than one join key
+  ([nflreadr#350](https://github.com/nflverse/nflreadr/pull/350)).
+- `nflreadr::clean_team_abbrs()` converts `"AZ"` to `"ARI"`
+  ([nflreadr#312](https://github.com/nflverse/nflreadr/pull/312)).
+- The help of `load_pfr_advstats()` says what each combination of its arguments loads
+  ([nflreadr#349](https://github.com/nflverse/nflreadr/pull/349)), and the
+  `read_thrown` codes of the FTN charting data are described correctly
+  ([nflreadr#345](https://github.com/nflverse/nflreadr/pull/345)).
+
+## Thank you
+
+Much of nflreadpy 0.2.0 comes from the community. Thank you to
+[\@0xov](https://github.com/0xov), [\@ArtMoreno](https://github.com/ArtMoreno),
+[\@ayushbhatta1](https://github.com/ayushbhatta1),
+[\@bensynapse](https://github.com/bensynapse),
+[\@dhruv11-d](https://github.com/dhruv11-d) and
+[\@gt2001atgmail](https://github.com/gt2001atgmail) for their pull requests, to
+[\@john-b-edwards](https://github.com/john-b-edwards) for work on the nflreadr data
+dictionaries, and to [\@bendub21](https://github.com/bendub21),
+[\@calcumich](https://github.com/calcumich),
+[\@francojoshua](https://github.com/francojoshua),
+[\@gacolitti](https://github.com/gacolitti),
+[\@guidopetri](https://github.com/guidopetri),
+[\@supyo29](https://github.com/supyo29) and
+[\@tanho63](https://github.com/tanho63) for issues and reviews.
+
+Questions and feedback are welcome on
+[Discord](https://discord.com/invite/5Er2FBnnQa).
