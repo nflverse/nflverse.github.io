@@ -158,7 +158,6 @@
   workflow: nflverse-qbr/update_qbr.yaml
   status: "espn_data"
   dictionary: [espn_qbr]
-  missing: python
 - title: Transactions
   group: Transactions
   path: https://nflreadr.nflverse.com/reference/load_transactions.html
