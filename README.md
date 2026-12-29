@@ -33,6 +33,11 @@ The update times on the Data page come from the droplet's crontab, published on
 `scripts/schedule.ts` reads it before each render and writes
 `data/datasets.generated.yml`. The site is built once a day to pick up changes.
 
+## Check of the community projects
+
+`.github/workflows/check-projects.yaml` checks once a week that the projects are
+still online and opens an issue if some aren't.
+
 ## Links to functions
 
 `scripts/link-functions.ts` runs after each render and links functions in code to
