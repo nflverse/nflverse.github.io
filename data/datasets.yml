@@ -158,7 +158,6 @@
   workflow: nflverse-qbr/update_qbr.yaml
   status: "espn_data"
   dictionary: [espn_qbr]
-  missing: python
 - title: Draft picks
   group: Transactions
   path: https://nflreadr.nflverse.com/reference/load_draft_picks.html
@@ -194,6 +193,16 @@
   updates: ["When Lee Sharpe's trade file changes"]
   status: "#trades"
   dictionary: [trades]
+- title: Transactions
+  group: Transactions
+  path: https://nflreadr.nflverse.com/reference/load_transactions.html
+  fn: load_transactions
+  description: "Signings, trades, waivers, reserve list moves, terminations and others."
+  seasons: "1990+"
+  workflow: nflverse-rosters/update_data.yaml
+  status: "transactions"
+  dictionary: [transactions]
+  missing: julia
 - title: Fantasy player IDs
   group: Fantasy
   path: https://nflreadr.nflverse.com/reference/load_ff_playerids.html
