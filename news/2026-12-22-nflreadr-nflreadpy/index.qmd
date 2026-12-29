@@ -1,7 +1,7 @@
 ---
 title: "What's new in nflreadr and nflreadpy"
 description: |
-  nflreadpy 0.2.0 has almost everything that nflreadr has. Both packages retry failed
+  nflreadpy 0.2.1 has almost everything that nflreadr has. Both packages retry failed
   downloads, and load player transactions and the new officials and QBR data.
 author:
   - name: Sebastian Carl
@@ -18,17 +18,11 @@ nflreadr and nflreadpy load the nflverse data in R and Python. nflreadpy started
 closes most of that gap: it has every `load_*()` function that nflreadr had at the
 time (except one that is deprecated), with the same default seasons.
 
-nflreadpy 0.2.0 is on PyPI:
+nflreadpy 0.2.1 followed a week later with the changes in
+[New in both packages](#new-in-both-packages). It is on PyPI:
 
 ```bash
 pip install --upgrade nflreadpy
-```
-
-The changes in [New in both packages](#new-in-both-packages) came after that release.
-For nflreadpy, they are in the development version:
-
-```bash
-pip install nflreadpy@git+https://github.com/nflverse/nflreadpy
 ```
 
 All changes to nflreadr are in its development version:
@@ -217,6 +211,9 @@ nflreadr logo, with a Python prompt in the cloud
 - `update_config()` checks and converts its values. Before, a `cache_dir` given as
   text broke the filesystem cache
   ([nflreadpy#77](https://github.com/nflverse/nflreadpy/pull/77)).
+- `~` in `cache_dir` is now your home directory. Before, nflreadpy created a folder
+  named `~` in the working directory
+  ([nflreadpy#111](https://github.com/nflverse/nflreadpy/pull/111)).
 - Changing a loaded data frame in place no longer changes the cached data
   ([nflreadpy#98](https://github.com/nflverse/nflreadpy/pull/98)).
 - Load functions raise a clear error for invalid seasons
@@ -267,8 +264,9 @@ matters: the old file ends in August 2025, and nflreadr 1.5.1 on CRAN still load
 
 ## Thank you
 
-Much of nflreadpy 0.2.0 comes from the community. Thank you to
-[\@0xov](https://github.com/0xov), [\@ArtMoreno](https://github.com/ArtMoreno),
+Much of the work on nflreadpy comes from the community. Thank you to
+[\@0xov](https://github.com/0xov), [\@aidanvyas](https://github.com/aidanvyas),
+[\@ArtMoreno](https://github.com/ArtMoreno),
 [\@ayushbhatta1](https://github.com/ayushbhatta1),
 [\@bensynapse](https://github.com/bensynapse),
 [\@dhruv11-d](https://github.com/dhruv11-d) and
