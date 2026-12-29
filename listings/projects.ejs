@@ -13,4 +13,11 @@
 </tbody>
 <% } %>
 </table>
+<script>
+// Random order within each group, so that no project is always on top
+for (const body of document.querySelector(".nv-projects").tBodies) {
+  const rows = [...body.querySelectorAll(".nv-row")];
+  while (rows.length) body.append(...rows.splice(Math.floor(Math.random() * rows.length), 1));
+}
+</script>
 ```
