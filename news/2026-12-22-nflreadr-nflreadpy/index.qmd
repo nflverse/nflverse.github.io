@@ -247,7 +247,7 @@ matters: the old file ends in August 2025, and nflreadr 1.5.1 on CRAN still load
 ### Other changes
 
 - The data dictionaries moved to the
-  [nflverse data dictionary](https://nflverse.github.io/dictionary/), for users of
+  [nflverse data dictionary](https://nflverse.com/dictionary/), for users of
   all languages. The `dictionary_*` data frames are still in the package.
 - `nflverse_download(use_hive = TRUE)` puts every dataset in its own folder, so
   `arrow::open_dataset()` reads it without duplicate rows. Download to a new or empty
