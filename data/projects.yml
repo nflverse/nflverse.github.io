@@ -1,4 +1,5 @@
 # The community projects on projects.qmd, sorted by name within each group.
+# The page shuffles them within each group on every visit (listings/projects.ejs).
 # - group: Stats and rankings, Tools, Games, or Packages and data
 # - author: the name the author wants to be credited with; leave it out if unknown
 - title: DIAOS
