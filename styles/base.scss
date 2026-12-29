@@ -54,6 +54,16 @@ h2, .h2 { border-bottom: 0; padding-bottom: 0; }
   .nv-community .navbar .navbar-nav.me-auto .dropdown-toggle,
   .nv-news .navbar .navbar-nav.me-auto .nav-link[href*="/news/"]:not(.dropdown-toggle) { box-shadow: inset 0 -3px 0 #4d8dff; }
 }
+// Just above the width where the menu collapses, the items need the gaps to fit
+@media (min-width: 992px) and (max-width: 1099.98px) {
+  .navbar .navbar-nav.me-auto { gap: 0; }
+  .navbar .navbar-nav.me-auto .nav-link { font-size: 1rem; padding-inline: .4rem; }
+}
+// The center of the footer is empty, the other two get its space
+@media (min-width: 768px) {
+  .nav-footer .nav-footer-left { flex: 0 1 auto; }
+  .nav-footer .nav-footer-center { display: none; }
+}
 div.sourceCode, pre.sourceCode { border: 0; border-radius: 10px; }
 div.sourceCode { background: var(--nv-soft); }
 div.sourceCode pre { padding: 1.1rem 1.25rem; margin: 0; background: transparent; }

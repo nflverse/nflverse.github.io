@@ -22,8 +22,8 @@
   fn: load_schedules
   description: "Games and results with betting lines, venue and weather."
   seasons: "1999+"
-  workflow: nflverse-games/update_games.yaml
-  status: "schedules"
+  updates: ["When Lee Sharpe's games file changes, every few minutes on game days"]
+  status: "#schedules"
   dictionary: [schedules]
 - title: Participation
   group: Games and plays

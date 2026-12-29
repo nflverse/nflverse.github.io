@@ -11,7 +11,7 @@
      : `https://status.nflverse.com/?q=${d.status}#schedule`; %>
 <tr class="nv-row">
 <th scope="row"><span class="nv-name"><%= d.title %></span><br><%= d.description %>
-<% if (d.dictionary) { %><div class="nv-sub">Dictionary: <% for (const t of d.dictionary) { %><a href="https://nflverse.github.io/dictionary/#<%= t %>"><%= t %></a> <% } %></div><% } %></th>
+<% if (d.dictionary) { %><div class="nv-sub">Dictionary: <% for (const t of d.dictionary) { %><a href="https://nflverse.com/dictionary/#<%= t %>"><%= t %></a> <% } %></div><% } %></th>
 <td class="nv-seasons"><%= d.seasons || "" %></td>
 <td class="nv-load"><code><%= d.fn %>()</code>
 <div class="nv-sub"><a href="<%= d.path %>">R</a><% if (d.missing !== "python") { %><a href="https://nflreadpy.nflverse.com/api/load_functions/#nflreadpy.<%= d.fn %>">Python</a><% } %><% if (d.missing !== "julia") { %><a href="https://julia.nflverse.com/stable/loaders/">Julia</a><% } %></div></td>
