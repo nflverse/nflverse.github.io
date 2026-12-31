@@ -57,6 +57,11 @@
   path: https://4thandodds.com
   author: 4th & Odds
   description: "Daily game: guess the win probability in five real situations."
+- title: NFL Rewind
+  group: Games
+  path: https://nfl.sports-rewind.com
+  author: Jimmy Kruk
+  description: Play four daily trivia games about past NFL seasons, and look up every game, player and team since 1999.
 - title: ffverse
   group: Packages and data
   path: https://www.ffverse.com
