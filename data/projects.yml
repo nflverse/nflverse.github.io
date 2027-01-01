@@ -27,6 +27,11 @@
   path: https://nflgamedata.com
   author: Lee Sharpe
   description: Schedules, standings and a prediction game.
+- title: PlayoffLabs
+  group: Stats and rankings
+  path: https://playofflabs.online
+  author: Ahmad Nasrallah
+  description: See playoff odds, change the results of upcoming games, and find out who to root for each week.
 - title: RBSDM.com
   group: Stats and rankings
   path: https://rbsdm.com
