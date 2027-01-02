@@ -7,6 +7,11 @@
   path: https://thediaosdatabase.com
   author: Joseph Green
   description: Compares teams across eras with stats adjusted for opponents and context.
+- title: Golden Gate Stats
+  group: Stats and rankings
+  path: https://goldengatestats.com
+  author: Golden Gate Stats
+  description: Look up stats for teams, players, head coaches and referees, build your own charts, and follow the 49ers with weekly graphics in English and German.
 - title: Gridiron Geeks
   group: Stats and rankings
   path: https://gridirongeeks.io
